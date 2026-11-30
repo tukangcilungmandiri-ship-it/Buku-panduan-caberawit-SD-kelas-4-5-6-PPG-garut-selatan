@@ -1,0 +1,1395 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Panduan Caberawit SD Kelas 4, 5, 6 - PPG Daerah Garut Selatan</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            wood: {
+              50: '#fdf8f3',
+              100: '#faefe3',
+              200: '#f3dcc4',
+              300: '#e8c19b',
+              400: '#dc9f6b',
+              500: '#cf8043',
+              600: '#b86431',
+              700: '#984d28',
+              800: '#7b3e24',
+              900: '#643320',
+              950: '#38190e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fdf8f3;
+      color: #38190e;
+    }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.25;
+    }
+    /* Custom scrollbar for horizontal pill nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-area {
+        box-shadow: none !important;
+        border: 1px solid #d6c5b3 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-wood-50 text-wood-950 selection:bg-amber-700 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-wood-900 text-amber-50 px-4 py-3 rounded-2xl shadow-xl border border-amber-700 text-sm font-medium transition-all duration-300">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300"></i>
+    <span id="toast-msg">Tersimpan!</span>
+  </div>
+
+  <!-- Header & Class Navigation -->
+  <header class="bg-gradient-to-br from-wood-950 via-wood-800 to-amber-700 text-amber-50 shadow-lg no-print">
+    <div class="max-w-6xl mx-auto px-4 pt-6 pb-8">
+      <!-- Top Identity Badge -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-amber-200/30 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-amber-50">
+          <i data-lucide="book-open-check" class="w-4 h-4 text-amber-300"></i>
+          <span>PPG Daerah Garut Selatan</span>
+        </div>
+        <div class="text-xs text-amber-100 bg-wood-950/40 px-3.5 py-1.5 rounded-full border border-amber-300/25">
+          Penyusun : <span class="font-bold text-white">Doni Ahmad Mulyana</span>
+        </div>
+      </div>
+
+      <!-- Main Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-white">
+            Buku Panduan Caberawit SD Kelas 4–5–6
+          </h1>
+          <p class="text-amber-100 text-sm sm:text-base mt-1.5 max-w-2xl">
+            Kurikulum Pembinaan Generus Alim-Faqih, Akhlaqul Karimah, Mandiri &amp; Penerapan 29 Karakter Luhur Jama'ah.
+          </p>
+        </div>
+
+        <!-- Progress Summary Card -->
+        <div class="bg-white/15 backdrop-blur-md border border-amber-200/30 rounded-2xl p-3.5 sm:p-4 min-w-[240px] sm:min-w-[270px]">
+          <div class="flex items-center justify-between text-xs font-semibold text-amber-100 mb-1.5">
+            <span id="progress-class-label">Progres Kelas 4 SD</span>
+            <span id="progress-percent" class="text-white font-bold text-sm">0%</span>
+          </div>
+          <div class="w-full bg-wood-950/50 rounded-full h-2.5 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-amber-300 to-amber-100 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-amber-100 mt-1.5">
+            <span id="progress-count">0 dari 0 sub-materi selesai</span>
+            <button onclick="switchCategory('penghubung')" class="underline hover:text-white font-semibold">Buku Penghubung →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Selector Tabs -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-6">
+        <button onclick="selectGrade(4)" id="btn-grade-4" class="grade-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-sm bg-amber-50 text-wood-900 ring-4 ring-amber-300/50">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          <span>Kelas 4 SD</span>
+        </button>
+        <button onclick="selectGrade(5)" id="btn-grade-5" class="grade-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all bg-wood-900/55 hover:bg-wood-900/80 text-amber-100 border border-amber-300/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          <span>Kelas 5 SD</span>
+        </button>
+        <button onclick="selectGrade(6)" id="btn-grade-6" class="grade-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all bg-wood-900/55 hover:bg-wood-900/80 text-amber-100 border border-amber-300/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          <span>Kelas 6 SD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Category Pill Bar -->
+  <div class="sticky top-0 z-30 bg-wood-50/95 backdrop-blur-md border-b border-wood-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+      <!-- Quick Search Bar -->
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-wood-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Cari materi, surat, doa, kode pegon, dalil, adab, atau checklist..."
+          class="w-full pl-10 pr-10 py-2.5 bg-white border border-wood-200 rounded-xl text-sm text-wood-950 placeholder-wood-400 focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 shadow-2xs"
+        />
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-wood-400 hover:text-wood-800 p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Horizontal Pill Navigation -->
+      <nav id="category-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Injected dynamically via JS -->
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-content" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Dynamic Section Content -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-wood-950 text-amber-100 border-t border-wood-800 mt-10 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-700 flex items-center justify-center text-amber-100 font-bold">PPG</div>
+        <div>
+          <p class="font-bold text-white">PPG Daerah Garut Selatan</p>
+          <p class="text-amber-200/80 text-xs">Buku Panduan Pembinaan Caberawit Jenjang SD Kelas 4, 5 &amp; 6</p>
+        </div>
+      </div>
+      <div class="text-center sm:text-right text-amber-200/80 text-xs">
+        <p>Penyusun : <span class="text-white font-semibold">Doni Ahmad Mulyana</span></p>
+        <p class="mt-0.5">Alim-Faqih • Akhlaqul Karimah • Mandiri • 29 Karakter Luhur</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA KURIKULUM LENGKAP (SD KELAS 4, 5, 6 - PPG DAERAH GARUT SELATAN)
+    // =========================================================================
+
+    const KODE_PEGON = [
+      { kode: 'مع', makna: 'Sartane / Beserta' },
+      { kode: 'لے', makna: 'Atau / Adapun' },
+      { kode: 'خ', makna: 'Itu' },
+      { kode: 'فا', makna: 'Sopo / Siapa' },
+      { kode: 'ف', makna: 'Opo / Apa' },
+      { kode: 'بد', makna: 'Rupane' },
+      { kode: 'ح', makna: 'Dengan' },
+      { kode: 'ج', makna: 'Maka' },
+      { kode: 'س', makna: 'Sebab' },
+      { kode: 'ع', makna: 'Karna' },
+      { kode: 'ما', makna: 'Marang / Kepada' },
+      { kode: 'تم', makna: 'Apane' },
+      { kode: 'ب', makna: 'Barang' },
+      { kode: 'سف', makna: 'Supaya' },
+      { kode: 'الله', makna: 'Alloh' },
+      { kode: 'L', makna: 'Laki-Laki' },
+      { kode: 'P', makna: 'Perempuan' },
+      { kode: '+', makna: 'Dan' },
+      { kode: 'تد', makna: 'Tidak' },
+      { kode: 'N', makna: 'Nabi' },
+      { kode: 'M', makna: 'Muhammad' },
+      { kode: 'r', makna: 'Rojul (Laki-laki)' },
+      { kode: 'ام', makna: 'Iman' },
+      { kode: 'اس', makna: 'Islam' },
+      { kode: 'Q', makna: "Qur'an" },
+      { kode: 'H', makna: 'Hadits' },
+      { kode: 'نس', makna: 'Manusia' },
+      { kode: 'يع', makna: 'Yang' },
+      { kode: 'با', makna: 'Bayane' },
+      { kode: 'كم', makna: 'Kalian' },
+      { kode: 'هم', makna: 'Mereka' },
+      { kode: 'ن', makna: 'Aku' },
+      { kode: 'نا', makna: 'Kami' },
+      { kode: 'من', makna: 'Barang Siapa' },
+      { kode: 'في', makna: 'Di Dalam' },
+      { kode: 'فدا', makna: 'Pada' },
+      { kode: 'سع', makna: 'Sesungguhnya' },
+      { kode: 'سو', makna: 'Seseorang' },
+      { kode: 'ي', makna: 'Yekti / Pasti' },
+      { kode: 'ك', makna: 'Kamu' }
+    ];
+
+    const KAMUS_ARAB_INDO = [
+      { indo: 'Adab', arab: 'أدب' }, { indo: 'Adil', arab: 'عدل' }, { indo: 'Adzab', arab: 'عذاب' },
+      { indo: 'Adzan', arab: 'أذان' }, { indo: "Agniya'", arab: 'أغنياء' }, { indo: 'Ahli', arab: 'أهل' },
+      { indo: 'Ajal', arab: 'أجل' }, { indo: 'Akbar', arab: 'أكبر' }, { indo: 'Akhirot', arab: 'أخرة' },
+      { indo: 'Akhlaq', arab: 'أخلاق' }, { indo: 'Akibat', arab: 'عاقبة' }, { indo: 'Alamat', arab: 'علامة' },
+      { indo: 'Alim', arab: 'عالم' }, { indo: 'Alloh', arab: 'الله' }, { indo: 'Amal', arab: 'عمل' },
+      { indo: 'Amanah', arab: 'أمانة' }, { indo: "Amar Ma'ruf", arab: 'أمر معروف' }, { indo: 'Amir', arab: 'أمير' },
+      { indo: 'Arasy', arab: 'عرش' }, { indo: 'Asar', arab: 'عصر' }, { indo: 'Ashobah', arab: 'عصبة' },
+      { indo: 'Asli', arab: 'أصل' }, { indo: 'Aurot', arab: 'عورة' }, { indo: 'Ayat', arab: 'أية' },
+      { indo: "Bae'at", arab: 'بيعة' }, { indo: 'Bakhil', arab: 'بخيل' }, { indo: 'Barokah', arab: 'بركة' },
+      { indo: 'Batal', arab: 'بطل' }, { indo: 'Batin', arab: 'باطن' }, { indo: "Bid'ah", arab: 'بدعة' },
+      { indo: 'Bithonah', arab: 'بطانة' }, { indo: 'Dalil', arab: 'دليل' }, { indo: 'Derajat', arab: 'درجة' },
+      { indo: "Dlu'afa'", arab: 'ضعفاء' }, { indo: "Do'a", arab: 'دعاء' }, { indo: 'Dunia', arab: 'دنيا' },
+      { indo: 'Dzikir', arab: 'ذكر' }, { indo: 'Dzolim', arab: 'ظالم' }, { indo: 'Dzuhur', arab: 'ظهر' },
+      { indo: 'Faham', arab: 'فهم' }, { indo: 'Fakir', arab: 'فقير' }, { indo: 'Faqih', arab: 'فقيه' },
+      { indo: 'Faroidl', arab: 'فرائض' }, { indo: 'Fasik', arab: 'فاسق' }, { indo: 'Fathonah', arab: 'فطانة' },
+      { indo: 'Fidiyah', arab: 'فدية' }, { indo: 'Fitnah', arab: 'فتنة' }, { indo: 'Fitrah', arab: 'فطرة' },
+      { indo: "Gho'ib", arab: 'غائب' }, { indo: 'Ghorib', arab: 'غريب' }, { indo: 'Hadir', arab: 'حاضر' },
+      { indo: 'Hadits', arab: 'حديث' }, { indo: 'Hafidz', arab: 'حفظ' }, { indo: 'Hajat', arab: 'حاجة' },
+      { indo: 'Haji', arab: 'حج' }, { indo: 'Hakim', arab: 'حكيم' }, { indo: 'Halal', arab: 'حلال' },
+      { indo: 'Hamil', arab: 'حامل' }, { indo: 'Haq', arab: 'حق' }, { indo: 'Harom', arab: 'حرام' },
+      { indo: 'Hasanah', arab: 'حسنة' }, { indo: 'Hasil', arab: 'حاصل' }, { indo: 'Hikmah', arab: 'حكمة' },
+      { indo: 'Hisab', arab: 'حساب' }, { indo: 'Hukum', arab: 'حكم' }, { indo: 'Huruf', arab: 'حروف' },
+      { indo: 'Husnudzon', arab: 'حسن الظن' }, { indo: 'Husnul Khotimah', arab: 'حسن الخاتمة' }, { indo: 'Ibadah', arab: 'عبادة' },
+      { indo: 'Iblis', arab: 'إبليس' }, { indo: 'Idul Adha', arab: 'عيد الأضحى' }, { indo: 'Idul Fitri', arab: 'عيد الفطر' },
+      { indo: 'Idzin', arab: 'إذن' }, { indo: 'Ihsan', arab: 'إحسان' }, { indo: 'Ijtihad', arab: 'إجتهاد' },
+      { indo: 'Ikhlash', arab: 'إخلاص' }, { indo: 'Ilmu', arab: 'علم' }, { indo: 'Imam', arab: 'إمام' },
+      { indo: 'Iman', arab: 'إيمان' }, { indo: 'Infaq', arab: 'إنفاق' }, { indo: 'Injil', arab: 'إنجيل' },
+      { indo: 'Insan', arab: 'إنسان' }, { indo: 'Insof', arab: 'إنصاف' }, { indo: 'Islam', arab: 'إسلام' },
+      { indo: 'Isnad', arab: 'إسناد' }, { indo: 'Isrof', arab: 'إسراف' }, { indo: 'Istigfar', arab: 'إستغفار' },
+      { indo: 'Istiqomah', arab: 'إستقامة' }, { indo: "Isya'", arab: 'عشاء' }, { indo: 'Jahanam', arab: 'جهنم' },
+      { indo: 'Jahiliyah', arab: 'جاهلية' }, { indo: "Jama'ah", arab: 'جماعة' }, { indo: 'Jenazah', arab: 'جنازة' },
+      { indo: 'Jariyah', arab: 'جارية' }, { indo: 'Jihad', arab: 'جهاد' }, { indo: "Jum'at", arab: 'جمعة' },
+      { indo: 'Kafaroh', arab: 'كفارة' }, { indo: 'Kafir', arab: 'كافر' }, { indo: 'Khatam', arab: 'ختم' },
+      { indo: 'Khianat', arab: 'خيانة' }, { indo: 'Khotbah', arab: 'خطبة' }, { indo: 'Khurofat', arab: 'خرفات' },
+      { indo: 'Khusus', arab: 'خصوص' }, { indo: "Khusyu'", arab: 'خشوع' }, { indo: 'Kitab', arab: 'كتاب' },
+      { indo: 'Lisan', arab: 'لسان' }, { indo: "La'nat", arab: 'لعنة' }, { indo: 'Lailatul Qodar', arab: 'ليلة القدر' },
+      { indo: "Ma'isyah", arab: 'معيشة' }, { indo: 'Madinah', arab: 'مدينة' }, { indo: 'Madrasah', arab: 'مدرسة' },
+      { indo: 'Maghrib', arab: 'مغرب' }, { indo: 'Mahrom', arab: 'محرم' }, { indo: 'Makruh', arab: 'مكروه' },
+      { indo: 'Maksud', arab: 'مقصود' }, { indo: 'Malaikat', arab: 'ملائكة' }, { indo: 'Manfaat', arab: 'منفعة' },
+      { indo: 'Manqul', arab: 'منقول' }, { indo: 'Masjid', arab: 'مسجد' }, { indo: 'Mayat', arab: 'ميت' },
+      { indo: 'Makkah', arab: 'مكة' }, { indo: 'Mukmin', arab: 'مؤمن' }, { indo: 'Mubadzir', arab: 'مبذر' },
+      { indo: 'Muflis', arab: 'مفلس' }, { indo: 'Muhammad', arab: 'محمد' }, { indo: 'Muharrom', arab: 'محرم' },
+      { indo: 'Muhsin', arab: 'محسن' }, { indo: 'Mujhid', arab: 'مجهد' }, { indo: 'Mukhlish', arab: 'مخلص' },
+      { indo: 'Murtad', arab: 'مرتد' }, { indo: 'Musafir', arab: 'مسافر' }, { indo: 'Mushola', arab: 'مصلى' },
+      { indo: 'Mushibah', arab: 'مصيبة' }, { indo: 'Muslim', arab: 'مسلم' }, { indo: 'Musnad', arab: 'مسند' },
+      { indo: 'Musyawaroh', arab: 'مشاورة' }, { indo: 'Mutashil', arab: 'متصل' }, { indo: "Mutawari'", arab: 'متورع' },
+      { indo: 'Muzhid', arab: 'مزهد' }, { indo: 'Qiblat', arab: 'قبلة' }, { indo: 'Qishosh', arab: 'قصاص' },
+      { indo: 'Qodar', arab: 'قدر' }, { indo: 'Qoum', arab: 'قوم' }, { indo: 'Quat', arab: 'قوة' },
+      { indo: 'Qubur', arab: 'قبور' }, { indo: "Qur'an", arab: 'قرآن' }, { indo: 'Qurban', arab: 'قربان' },
+      { indo: 'Riba', arab: 'ربا' }, { indo: 'Ridlo', arab: 'رضا' }, { indo: 'Rizqi', arab: 'رزق' },
+      { indo: 'Rofiq', arab: 'رفيق' }, { indo: 'Rohmat', arab: 'رحمة' }, { indo: 'Romadlon', arab: 'رمضان' },
+      { indo: "Ruku'", arab: 'ركوع' }, { indo: 'Rosul', arab: 'رسول' }, { indo: 'Saat', arab: 'ساعة' },
+      { indo: "Sa'dermo", arab: 'سأدرما' }, { indo: 'Sabilillah', arab: 'سبيل الله' }, { indo: 'Salam', arab: 'سلام' },
+      { indo: 'Sehat', arab: 'صحة' }, { indo: 'Selamat', arab: 'سلامة' }, { indo: 'Shabar', arab: 'صبر' },
+      { indo: 'Shah', arab: 'صح' }, { indo: 'Shidiq', arab: 'صديق' }, { indo: 'Silaturrohim', arab: 'صلة الرحم' },
+      { indo: 'Shodaqoh', arab: 'صدقة' }, { indo: 'Shohabat', arab: 'صحابة' }, { indo: 'Sholih', arab: 'صالح' },
+      { indo: 'Sholat', arab: 'صلاة' }, { indo: "Ta'dzim", arab: 'تعظيم' }, { indo: 'Tabligh', arab: 'تبليغ' },
+      { indo: 'Tajwid', arab: 'تجويد' }, { indo: 'Takhayul', arab: 'تخيل' }, { indo: 'Taqwa', arab: 'تقوى' },
+      { indo: 'Taubat', arab: 'توبة' }, { indo: 'Taurot', arab: 'تورة' }, { indo: "Tawadlu'", arab: 'تواضع' },
+      { indo: 'Tawakkal', arab: 'توكل' }, { indo: "Tho'at", arab: 'طاعة' }, { indo: 'Thowaf', arab: 'طواف' },
+      { indo: "Thobi'at", arab: 'طبيعة' }, { indo: 'Tholaq', arab: 'طلاق' }, { indo: "Ulama'", arab: 'علماء' },
+      { indo: 'Ummat', arab: 'أمة' }, { indo: 'Umroh', arab: 'عمرة' }, { indo: 'Umum', arab: 'عموم' },
+      { indo: 'Umur', arab: 'عمور' }, { indo: 'Zakat', arab: 'زكاة' }, { indo: 'Zina', arab: 'زنا' }
+    ];
+
+    const ASMAUL_HUSNA = [
+      { no: 1, arab: 'يَا اللَّهُ الَّذِي لَا إِلَهَ إِلَّا أَنْتَ', latin: 'Ya Alloh' },
+      { no: 2, arab: 'يَا رَحْمٰنُ', latin: 'Ya Rohman' },
+      { no: 3, arab: 'يَا رَحِيمُ', latin: 'Ya Rohiim' },
+      { no: 4, arab: 'يَا مَلِكُ', latin: 'Ya Malik' },
+      { no: 5, arab: 'يَا قُدُّوسُ', latin: 'Ya Qudduus' },
+      { no: 6, arab: 'يَا سَلَامُ', latin: 'Ya Salaam' },
+      { no: 7, arab: 'يَا مُؤْمِنُ', latin: "Ya Mu'min" },
+      { no: 8, arab: 'يَا مُهَيْمِنُ', latin: 'Ya Muhaimin' },
+      { no: 9, arab: 'يَا عَزِيزُ', latin: 'Ya Aziiz' },
+      { no: 10, arab: 'يَا جَبَّارُ', latin: 'Ya Jabbaar' },
+      { no: 11, arab: 'يَا مُتَكَبِّرُ', latin: 'Ya Mutakabbir' },
+      { no: 12, arab: 'يَا خَالِقُ', latin: 'Ya Khooliq' },
+      { no: 13, arab: 'يَا بَارِئُ', latin: "Ya Baari'" },
+      { no: 14, arab: 'يَا مُصَوِّرُ', latin: 'Ya Mushowwir' },
+      { no: 15, arab: 'يَا غَفَّارُ', latin: 'Ya Ghoffaar' },
+      { no: 16, arab: 'يَا قَهَّارُ', latin: 'Ya Qohhaar' },
+      { no: 17, arab: 'يَا وَهَّابُ', latin: 'Ya Wahhaab' },
+      { no: 18, arab: 'يَا رَزَّاقُ', latin: 'Ya Rozzaaq' },
+      { no: 19, arab: 'يَا فَتَّاحُ', latin: 'Ya Fattaah' },
+      { no: 20, arab: 'يَا عَلِيمُ', latin: 'Ya Aliim' },
+      { no: 21, arab: 'يَا قَابِضُ', latin: 'Ya Qoobidh' },
+      { no: 22, arab: 'يَا بَاسِطُ', latin: 'Ya Baasith' },
+      { no: 23, arab: 'يَا خَافِضُ', latin: 'Ya Khoofidh' },
+      { no: 24, arab: 'يَا رَافِعُ', latin: "Ya Roofi'" },
+      { no: 25, arab: 'يَا مُعِزُّ', latin: "Ya Mu'izz" },
+      { no: 26, arab: 'يَا مُذِلُّ', latin: 'Ya Mudzill' },
+      { no: 27, arab: 'يَا سَمِيعُ', latin: "Ya Samii'" },
+      { no: 28, arab: 'يَا بَصِيرُ', latin: 'Ya Bashiir' },
+      { no: 29, arab: 'يَا حَكَمُ', latin: 'Ya Hakam' },
+      { no: 30, arab: 'يَا عَدْلُ', latin: 'Ya Adl' },
+      { no: 31, arab: 'يَا لَطِيفُ', latin: 'Ya Lathiif' },
+      { no: 32, arab: 'يَا خَبِيرُ', latin: 'Ya Khobiir' },
+      { no: 33, arab: 'يَا حَلِيمُ', latin: 'Ya Haliim' },
+      { no: 34, arab: 'يَا عَظِيمُ', latin: 'Ya Azhiim' },
+      { no: 35, arab: 'يَا غَفُورُ', latin: 'Ya Ghofuur' },
+      { no: 36, arab: 'يَا شَكُورُ', latin: 'Ya Syakuur' },
+      { no: 37, arab: 'يَا عَلِيُّ', latin: 'Ya Aliyy' },
+      { no: 38, arab: 'يَا كَبِيرُ', latin: 'Ya Kabiir' },
+      { no: 39, arab: 'يَا حَفِيظُ', latin: 'Ya Hafiizh' },
+      { no: 40, arab: 'يَا مُقِيتُ', latin: 'Ya Muqiit' },
+      { no: 41, arab: 'يَا حَسِيبُ', latin: 'Ya Hasiib' },
+      { no: 42, arab: 'يَا جَلِيلُ', latin: 'Ya Jaliil' },
+      { no: 43, arab: 'يَا كَرِيمُ', latin: 'Ya Kariim' },
+      { no: 44, arab: 'يَا رَقِيبُ', latin: 'Ya Roqiib' },
+      { no: 45, arab: 'يَا مُجِيبُ', latin: 'Ya Mujiib' },
+      { no: 46, arab: 'يَا وَاسِعُ', latin: "Ya Waasi'" },
+      { no: 47, arab: 'يَا حَكِيمُ', latin: 'Ya Hakiim' },
+      { no: 48, arab: 'يَا وَدُودُ', latin: 'Ya Waduud' },
+      { no: 49, arab: 'يَا مَجِيدُ', latin: 'Ya Majiid' },
+      { no: 50, arab: 'يَا بَاعِثُ', latin: "Ya Baa'its" },
+      { no: 51, arab: 'يَا شَهِيدُ', latin: 'Ya Syahiid' },
+      { no: 52, arab: 'يَا حَقُّ', latin: 'Ya Haqq' },
+      { no: 53, arab: 'يَا وَكِيلُ', latin: 'Ya Wakiil' },
+      { no: 54, arab: 'يَا قَوِيُّ', latin: 'Ya Qowiyy' },
+      { no: 55, arab: 'يَا مَتِينُ', latin: 'Ya Matiin' },
+      { no: 56, arab: 'يَا وَلِيُّ', latin: 'Ya Waliyy' },
+      { no: 57, arab: 'يَا حَمِيدُ', latin: 'Ya Hamiid' },
+      { no: 58, arab: 'يَا مُحْصِي', latin: 'Ya Muhshii' },
+      { no: 59, arab: 'يَا مُبْدِئُ', latin: "Ya Mubdi'" },
+      { no: 60, arab: 'يَا مُعِيدُ', latin: "Ya Mu'iid" },
+      { no: 61, arab: 'يَا مُحْيِي', latin: 'Ya Muhyii' },
+      { no: 62, arab: 'يَا مُمِيتُ', latin: 'Ya Mumiit' },
+      { no: 63, arab: 'يَا حَيُّ', latin: 'Ya Hayy' },
+      { no: 64, arab: 'يَا قَيُّومُ', latin: 'Ya Qoyyuum' },
+      { no: 65, arab: 'يَا وَاجِدُ', latin: 'Ya Waajid' },
+      { no: 66, arab: 'يَا مَاجِدُ', latin: 'Ya Maajid' },
+      { no: 67, arab: 'يَا وَاحِدُ', latin: 'Ya Waahid' },
+      { no: 68, arab: 'يَا صَمَدُ', latin: 'Ya Shomad' },
+      { no: 69, arab: 'يَا قَادِرُ', latin: 'Ya Qoodir' },
+      { no: 70, arab: 'يَا مُقْتَدِرُ', latin: 'Ya Muqtadir' },
+      { no: 71, arab: 'يَا مُقَدِّمُ', latin: 'Ya Muqoddim' },
+      { no: 72, arab: 'يَا مُؤَخِّرُ', latin: "Ya Mu'akhkhir" },
+      { no: 73, arab: 'يَا أَوَّلُ', latin: 'Ya Awwal' },
+      { no: 74, arab: 'يَا آخِرُ', latin: 'Ya Aakhir' },
+      { no: 75, arab: 'يَا ظَاهِرُ', latin: 'Ya Zhoohir' },
+      { no: 76, arab: 'يَا بَاطِنُ', latin: 'Ya Baathin' },
+      { no: 77, arab: 'يَا وَالِي', latin: 'Ya Waalii' },
+      { no: 78, arab: 'يَا مُتَعَالِي', latin: "Ya Muta'aalii" },
+      { no: 79, arab: 'يَا بَرُّ', latin: 'Ya Barr' },
+      { no: 80, arab: 'يَا تَوَّابُ', latin: 'Ya Tawwaab' },
+      { no: 81, arab: 'يَا مُنْتَقِمُ', latin: 'Ya Muntaqim' },
+      { no: 82, arab: 'يَا عَفُوُّ', latin: 'Ya Afuww' },
+      { no: 83, arab: 'يَا رَءُوفُ', latin: "Ya Ro'uuf" },
+      { no: 84, arab: 'يَا مَالِكَ الْمُلْكِ', latin: 'Ya Maalikal Mulk' },
+      { no: 85, arab: 'يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', latin: 'Ya Dzal Jalaali wal Ikroom' },
+      { no: 86, arab: 'يَا مُقْسِطُ', latin: 'Ya Muqsith' },
+      { no: 87, arab: 'يَا جَامِعُ', latin: "Ya Jaami'" },
+      { no: 88, arab: 'يَا غَنِيُّ', latin: 'Ya Ghoniyy' },
+      { no: 89, arab: 'يَا مُغْنِي', latin: 'Ya Mughnii' },
+      { no: 90, arab: 'يَا مَانِعُ', latin: "Ya Maani'" },
+      { no: 91, arab: 'يَا ضَارُّ', latin: 'Ya Dhoorr' },
+      { no: 92, arab: 'يَا نَافِعُ', latin: "Ya Naafi'" },
+      { no: 93, arab: 'يَا نُورُ', latin: 'Ya Nuur' },
+      { no: 94, arab: 'يَا هَادِي', latin: 'Ya Haadii' },
+      { no: 95, arab: 'يَا بَدِيعُ', latin: "Ya Badii'" },
+      { no: 96, arab: 'يَا بَاقِي', latin: 'Ya Baaqii' },
+      { no: 97, arab: 'يَا وَارِثُ', latin: 'Ya Waarits' },
+      { no: 98, arab: 'يَا رَشِيدُ', latin: 'Ya Rosyiid' },
+      { no: 99, arab: 'يَا صَبُورُ', latin: 'Ya Shobuur' }
+    ];
+
+    const SURAT_DATA = {
+      4: {
+        murajaah: 'Menjaga hafalan Surat An-Nas s/d Al-Qodr',
+        list: [
+          {
+            nama: 'Surat Al-Alaq (19 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴿٢﴾ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ﴿٣﴾ الَّذِي عَلَّمَ بِالْقَلَمِ ﴿٤﴾ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ ﴿٥﴾ كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ﴿٦﴾ أَن رَّآهُ اسْتَغْنَىٰ ﴿٧﴾ إِنَّ إِلَىٰ رَبِّكَ الرُّجْعَىٰ ﴿٨﴾ أَرَأَيْتَ الَّذِي يَنْهَىٰ ﴿٩﴾ عَبْدًا إِذَا صَلَّىٰ ﴿١٠﴾ أَرَأَيْتَ إِن كَانَ عَلَى الْهُدَىٰ ﴿١١﴾ أَوْ أَمَرَ بِالتَّقْوَىٰ ﴿١٢﴾ أَرَأَيْتَ إِن كَذَّبَ وَتَوَلَّىٰ ﴿١٣﴾ أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ ﴿١٤﴾ كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِالنَّاصِيَةِ ﴿١٥﴾ نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ ﴿١٦﴾ فَلْيَدْعُ نَادِيَهُ ﴿١٧﴾ سَنَدْعُ الزَّبَانِيَةَ ﴿١٨﴾ كَلَّا لَا تُطِعْهُ وَاسْجُدْ وَاقْتَرِب ۩ ﴿١٩﴾'
+          },
+          {
+            nama: 'Surat At-Tin (8 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَالتِّينِ وَالزَّيْتُونِ ﴿١﴾ وَطُورِ سِينِينَ ﴿٢﴾ وَهَٰذَا الْبَلَدِ الْأَمِينِ ﴿٣﴾ لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ ﴿٤﴾ ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ ﴿٥﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ ﴿٦﴾ فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ ﴿٧﴾ أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ ﴿٨﴾'
+          },
+          {
+            nama: 'Surat Asy-Syarh / Al-Insyirah (8 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ﴿١﴾ وَوَضَعْنَا عَنكَ وِزْرَكَ ﴿٢﴾ الَّذِي أَنقَضَ ظَهْرَكَ ﴿٣﴾ وَرَفَعْنَا لَكَ ذِكْرَكَ ﴿٤﴾ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾ فَإِذَا فَرَغْتَ فَانصَبْ ﴿٧﴾ وَإِلَىٰ رَبِّكَ فَارْغَب ﴿٨﴾'
+          }
+        ]
+      },
+      5: {
+        murajaah: 'Menjaga hafalan Surat An-Nas s/d Asy-Syarh',
+        list: [
+          {
+            nama: 'Surat Ad-Dhuha (11 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَالضُّحَىٰ ﴿١﴾ وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾ وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ ﴿٤﴾ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴿٥﴾ أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ ﴿٦﴾ وَوَجَدَكَ ضَالًّا فَهَدَىٰ ﴿٧﴾ وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ ﴿٨﴾ فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾ وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ ﴿١٠﴾ وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴿١١﴾'
+          },
+          {
+            nama: 'Surat Al-Lail (21 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَاللَّيْلِ إِذَا يَغْشَىٰ ﴿١﴾ وَالنَّهَارِ إِذَا تَجَلَّىٰ ﴿٢﴾ وَمَا خَلَقَ الذَّكَرَ وَالْأُنثَىٰ ﴿٣﴾ إِنَّ سَعْيَكُمْ لَشَتَّىٰ ﴿٤﴾ فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ ﴿٥﴾ وَصَدَّقَ بِالْحُسْنَىٰ ﴿٦﴾ فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ ﴿٧﴾ وَأَمَّا مَن بَخِلَ وَاسْتَغْنَىٰ ﴿٨﴾ وَكَذَّبَ بِالْحُسْنَىٰ ﴿٩﴾ فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ ﴿١٠﴾ وَمَا يُغْنِي عَنْهُ مَالُهُ إِذَا تَرَدَّىٰ ﴿١١﴾ إِنَّ عَلَيْنَا لَلْهُدَىٰ ﴿١٢﴾ وَإِنَّ لَنَا لَلْآخِرَةَ وَالْأُولَىٰ ﴿١٣﴾ فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ ﴿١٤﴾ لَا يَصْلَاهَا إِلَّا الْأَشْقَى ﴿١٥﴾ الَّذِي كَذَّبَ وَتَوَلَّىٰ ﴿١٦﴾ وَسَيُجَنَّبُهَا الْأَتْقَى ﴿١٧﴾ الَّذِي يُؤْتِي مَالَهُ يَتَزَكَّىٰ ﴿١٨﴾ وَمَا لِأَحَدٍ عِندَهُ مِن نِّعْمَةٍ تُجْزَىٰ ﴿١٩﴾ إِلَّا ابْتِغَاءَ وَجْهِ رَبِّهِ الْأَعْلَىٰ ﴿٢٠﴾ وَلَسَوْفَ يَرْضَىٰ ﴿٢١﴾'
+          },
+          {
+            nama: 'Surat Asy-Syams (15 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَالشَّمْسِ وَضُحَاهَا ﴿١﴾ وَالْقَمَرِ إِذَا تَلَاهَا ﴿٢﴾ وَالنَّهَارِ إِذَا جَلَّاهَا ﴿٣﴾ وَاللَّيْلِ إِذَا يَغْشَاهَا ﴿٤﴾ وَالسَّمَاءِ وَمَا بَنَاهَا ﴿٥﴾ وَالْأَرْضِ وَمَا طَحَاهَا ﴿٦﴾ وَنَفْسٍ وَمَا سَوَّاهَا ﴿٧﴾ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ﴿٨﴾ قَدْ أَفْلَحَ مَن زَكَّاهَا ﴿٩﴾ وَقَدْ خَابَ مَن دَسَّاهَا ﴿١٠﴾ كَذَّبَتْ ثَمُودُ بِطَغْوَاهَا ﴿١١﴾ إِذِ انبَعَثَ أَشْقَاهَا ﴿١٢﴾ فَقَالَ لَهُمْ رَسُولُ اللَّهِ نَاقَةَ اللَّهِ وَسُقْيَاهَا ﴿١٣﴾ فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنبِهِمْ فَسَوَّاهَا ﴿١٤﴾ وَلَا يَخَافُ عُقْبَاهَا ﴿١٥﴾'
+          },
+          {
+            nama: 'Surat Al-Balad (20 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ ﴿١﴾ وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ ﴿٢﴾ وَوَالِدٍ وَمَا وَلَدَ ﴿٣﴾ لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ ﴿٤﴾ أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ ﴿٥﴾ يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا ﴿٦﴾ أَيَحْسَبُ أَن لَّمْ يَرَهُ أَحَدٌ ﴿٧﴾ أَلَمْ نَجْعَل لَّهُ عَيْنَيْنِ ﴿٨﴾ وَلِسَانًا وَشَفَتَيْنِ ﴿٩﴾ وَهَدَيْنَاهُ النَّجْدَيْنِ ﴿١٠﴾ فَلَا اقْتَحَمَ الْعَقَبَةَ ﴿١١﴾ وَمَا أَدْرَاكَ مَا الْعَقَبَةُ ﴿١٢﴾ فَكُّ رَقَبَةٍ ﴿١٣﴾ أَوْ إِطْعَامٌ فِي يَوْمٍ ذِي مَسْغَبَةٍ ﴿١٤﴾ يَتِيمًا ذَا مَقْرَبَةٍ ﴿١٥﴾ أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ ﴿١٦﴾ ثُمَّ كَانَ مِنَ الَّذِينَ آمَنُوا وَتَوَاصَوْا بِالصَّبْرِ وَتَوَاصَوْا بِالْمَرْحَمَةِ ﴿١٧﴾ أُولَٰئِكَ أَصْحَابُ الْمَيْمَنَةِ ﴿١٨﴾ وَالَّذِينَ كَفَرُوا بِآيَاتِنَا هُمْ أَصْحَابُ الْمَشْأَمَةِ ﴿١٩﴾ عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌ ﴿٢٠﴾'
+          }
+        ]
+      },
+      6: {
+        murajaah: 'Menjaga hafalan Surat An-Nas s/d Al-Balad',
+        list: [
+          {
+            nama: 'Surat Al-Fajr (30 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَالْفَجْرِ ﴿١﴾ وَلَيَالٍ عَشْرٍ ﴿٢﴾ وَالشَّفْعِ وَالْوَتْرِ ﴿٣﴾ وَاللَّيْلِ إِذَا يَسْرِ ﴿٤﴾ هَلْ فِي ذَٰلِكَ قَسَمٌ لِّذِي حِجْرٍ ﴿٥﴾ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ ﴿٦﴾ إِرَمَ ذَاتِ الْعِمَادِ ﴿٧﴾ الَّتِي لَمْ يُخْلَقْ مِثْلُهَا فِي الْبِلَادِ ﴿٨﴾ وَثَمُودَ الَّذِينَ جَابُوا الصَّخْرَ بِالْوَادِ ﴿٩﴾ وَفِرْعَوْنَ ذِي الْأَوْتَادِ ﴿١٠﴾ الَّذِينَ طَغَوْا فِي الْبِلَادِ ﴿١١﴾ فَأَكْثَرُوا فِيهَا الْفَسَادَ ﴿١٢﴾ فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ ﴿١٣﴾ إِنَّ رَبَّكَ لَبِالْمِرْصَادِ ﴿١٤﴾ فَأَمَّا الْإِنسَانُ إِذَا مَا ابْتَلَاهُ رَبُّهُ فَأَكْرَمَهُ وَنَعَّمَهُ فَيَقُولُ رَبِّي أَكْرَمَنِ ﴿١٥﴾ وَأَمَّا إِذَا مَا ابْتَلَاهُ فَقَدَرَ عَلَيْهِ رِزْقَهُ فَيَقُولُ رَبِّي أَهَانَنِ ﴿١٦﴾ كَلَّا بَل لَّا تُكْرِمُونَ الْيَتِيمَ ﴿١٧﴾ وَلَا تَحَاضُّونَ عَلَىٰ طَعَامِ الْمِسْكِينِ ﴿١٨﴾ وَتَأْكُلُونَ التُّرَاثَ أَكْلًا لَّمًّا ﴿١٩﴾ وَتُحِبُّونَ الْمَالَ حُبًّا جَمًّا ﴿٢٠﴾ كَلَّا إِذَا دُكَّتِ الْأَرْضُ دَكًّا دَكًّا ﴿٢١﴾ وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا ﴿٢٢﴾ وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ يَوْمَئِذٍ يَتَذَكَّرُ الْإِنسَانُ وَأَنَّىٰ لَهُ الذِّكْرَىٰ ﴿٢٣﴾ يَقُولُ يَا لَيْتَنِي قَدَّمْتُ لِحَيَاتِي ﴿٢٤﴾ فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُ أَحَدٌ ﴿٢٥﴾ وَلَا يُوثِقُ وَثَاقَهُ أَحَدٌ ﴿٢٦﴾ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ﴿٢٧﴾ ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً ﴿٢٨﴾ فَادْخُلِي فِي عِبَادِي ﴿٢٩﴾ وَادْخُلِي جَنَّتِي ﴿٣٠﴾'
+          },
+          {
+            nama: 'Surat Al-Ghasyiyah (26 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ ﴿١﴾ وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ ﴿٢﴾ عَامِلَةٌ نَّاصِبَةٌ ﴿٣﴾ تَصْلَىٰ نَارًا حَامِيَةً ﴿٤﴾ تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ ﴿٥﴾ لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ ﴿٦﴾ لَّا يُسْمِنُ وَلَا يُغْنِي مِن جُوعٍ ﴿٧﴾ وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ ﴿٨﴾ لِّسَعْيِهَا رَاضِيَةٌ ﴿٩﴾ فِي جَنَّةٍ عَالِيَةٍ ﴿١٠﴾ لَّا تَسْمَعُ فِيهَا لَاغِيَةً ﴿١١﴾ فِيهَا عَيْنٌ جَارِيَةٌ ﴿١٢﴾ فِيهَا سُرُرٌ مَّرْفُوعَةٌ ﴿١٣﴾ وَأَكْوَابٌ مَّوْضُوعَةٌ ﴿١٤﴾ وَنَمَارِقُ مَصْفُوفَةٌ ﴿١٥﴾ وَزَرَابِيُّ مَبْثُوثَةٌ ﴿١٦﴾ أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ ﴿١٧﴾ وَإِلَى السَّمَاءِ كَيْفَ رُفِعَتْ ﴿١٨﴾ وَإِلَى الْجِبَالِ كَيْفَ نُصِبَتْ ﴿١٩﴾ وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ ﴿٢٠﴾ فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ ﴿٢١﴾ لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ ﴿٢٢﴾ إِلَّا مَن تَوَلَّىٰ وَكَفَرَ ﴿٢٣﴾ فَيُعَذِّبُهُ اللَّهُ الْعَذَابَ الْأَكْبَرَ ﴿٢٤﴾ إِنَّ إِلَيْنَا إِيَابَهُمْ ﴿٢٥﴾ ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم ﴿٢٦﴾'
+          },
+          {
+            nama: "Surat Al-A'la (19 Ayat)",
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴿١﴾ الَّذِي خَلَقَ فَسَوَّىٰ ﴿٢﴾ وَالَّذِي قَدَّرَ فَهَدَىٰ ﴿٣﴾ وَالَّذِي أَخْرَجَ الْمَرْعَىٰ ﴿٤﴾ فَجَعَلَهُ غُثَاءً أَحْوَىٰ ﴿٥﴾ سَنُقْرِئُكَ فَلَا تَنسَىٰ ﴿٦﴾ إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ ﴿٧﴾ وَنُيَسِّرُكَ لِلْيُسْرَىٰ ﴿٨﴾ فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ ﴿٩﴾ سَيَذَّكَّرُ مَن يَخْشَىٰ ﴿١٠﴾ وَيَتَجَنَّبُهَا الْأَشْقَى ﴿١١﴾ الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ ﴿١٢﴾ ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ ﴿١٣﴾ قَدْ أَفْلَحَ مَن تَزَكَّىٰ ﴿١٤﴾ وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ ﴿١٥﴾ بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا ﴿١٦﴾ وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ ﴿١٧﴾ إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ ﴿١٨﴾ صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ ﴿١٩﴾'
+          },
+          {
+            nama: 'Surat Ath-Thariq (17 Ayat)',
+            arab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ وَالسَّمَاءِ وَالطَّارِقِ ﴿١﴾ وَمَا أَدْرَاكَ مَا الطَّارِقُ ﴿٢﴾ النَّجْمُ الثَّاقِبُ ﴿٣﴾ إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ ﴿٤﴾ فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴿٥﴾ خُلِقَ مِن مَّاءٍ دَافِقٍ ﴿٦﴾ يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ ﴿٧﴾ إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ ﴿٨﴾ يَوْمَ تُبْلَى السَّرَائِرُ ﴿٩﴾ فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ ﴿١٠﴾ وَالسَّمَاءِ ذَاتِ الرَّجْعِ ﴿١١﴾ وَالْأَرْضِ ذَاتِ الصَّدْعِ ﴿١٢﴾ إِنَّهُ لَقَوْلٌ فَصْلٌ ﴿١٣﴾ وَمَا هُوَ بِالْهَزْلِ ﴿١٤﴾ إِنَّهُمْ يَكِيدُونَ كَيْدًا ﴿١٥﴾ وَأَكِيدُ كَيْدًا ﴿١٦﴾ فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا ﴿١٧﴾'
+          }
+        ]
+      }
+    };
+
+    const DOA_HARIAN = {
+      4: [
+        {
+          judul: "Do'a Sujud Al-Qur'an (Sujud Tilawah)",
+          arab: 'سَجَدَ وَجْهِي لِلَّذِي خَلَقَهُ وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Wajahku bersujud pada Dzat yang telah menciptakan, dan telah memecah pada pendengaran, penglihatan dengan upaya-Nya dan kekuatan-Nya.'
+        },
+        {
+          judul: "Kumpulan Do'a Nabi Muhammad SAW",
+          arab: 'اللَّهُمَّ إِنَّا نَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ مِنْهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَنَعُوذُ بِكَ مِنْ شَرِّ مَا اسْتَعَاذَ مِنْهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَأَنْتَ الْمُسْتَعَانُ وَعَلَيْكَ الْبَلَاغُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Ya Allah sesungguhnya kami minta pada Engkau dari sebaik-baiknya yang Nabi Muhammad minta pada Engkau, dan kami berlindung pada Engkau dari sejelek-jeleknya yang Nabi Muhammad minta perlindungan pada Engkau, Engkau polnya Dzat yang dimintai pertolongan, dan menyampaikan atas Engkau, tiada upaya dan kekuatan kecuali atas izin Engkau Allah.'
+        },
+        {
+          judul: "Do'a Berlindung dari Sifat Munafiq",
+          arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الشِّقَاقِ وَالنِّفَاقِ وَسُوءِ الْأَخْلَاقِ',
+          riwayat: "HR. An-Nasa'i",
+          arti: 'Ya Allah sesungguhnya aku berlindung pada Engkau dari menentang, nifak (sifat munafik) dan jeleknya akhlak.'
+        },
+        {
+          judul: "Do'a Agar Bisa Bersyukur",
+          arab: 'رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ',
+          riwayat: 'QS. Al-Ahqaf: 15',
+          arti: 'Ya Tuhanku Engkau memberi ilhamlah padaku supaya aku bisa bersyukur pada nikmat-Mu yang Engkau telah memberi nikmat padaku dan pada kedua orang tuaku supaya aku bisa berbuat baik yang Engkau ridhoi, dan Engkau memperbaikilah padaku di dalam keturunanku, sesungguhnya aku tobat pada Engkau dan sesungguhnya aku tergolong orang yang Islam.'
+        },
+        {
+          judul: "Do'a Berlindung dari Jeleknya Pendengaran, Penglihatan & Ucapan",
+          arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي وَمِنْ شَرِّ لِسَانِي وَمِنْ شَرِّ قَلْبِي وَمِنْ شَرِّ مَنِيِّي',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Ya Allah sesungguhnya aku berlindung pada Engkau dari jeleknya pendengaranku, dan dari jeleknya pandanganku, dan dari jeleknya lisanku, dan dari jeleknya hatiku, dan dari jeleknya maniku.'
+        },
+        {
+          judul: "Do'a Berlindung dari Sifat Pelit dan Penakut",
+          arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
+          riwayat: 'HR. Al-Bukhari',
+          arti: 'Ya Allah sesungguhnya aku berlindung pada Engkau dari susah yang kecil maupun yang besar, dan aku berlindung dari lemah, dan malas, dan pelit, dan penakut, dan keberatan hutang, dan terkalahkannya beberapa laki-laki.'
+        }
+      ],
+      5: [
+        {
+          judul: "Do'a Minta Dimudahkan dalam Segala Urusan",
+          arab: 'اللَّهُمَّ يَسِّرْنَا لِلْيُسْرَى وَجَنِّبْنَا الْعُسْرَى وَاغْفِرْ لَنَا فِي الْآخِرَةِ وَالْأُولَى وَاجْعَلْنَا مِنْ أَئِمَّةِ الْمُتَّقِينَ',
+          riwayat: 'HR. Al-Baihaqi',
+          arti: 'Ya Allah Engkau memudahkanlah pada kami pada kemudahan, dan jauhkanlah kami pada kesulitan, dan Engkau mengampunilah kami di dalam akhirat dan dunia, dan jadikanlah kami sebagai pemimpin / panutannya orang-orang yang bertaqwa.'
+        },
+        {
+          judul: "Do'a Minta Dipilihkan Sesuatu yang Baik",
+          arab: 'اللَّهُمَّ خِرْ لِي وَاخْتَرْ لِي',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Ya Allah semoga memperbaiki Engkau padaku, dan memilihkanlah Engkau untukku.'
+        },
+        {
+          judul: "Do'a Minta 10 Kebaikan (Tetapnya Iman, Hati Khusyu', Tegaknya Agama)",
+          arab: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيمَانًا دَائِمًا وَأَسْأَلُكَ قَلْبًا خَاشِعًا وَأَسْأَلُكَ عِلْمًا نَافِعًا وَأَسْأَلُكَ يَقِينًا صَادِقًا وَأَسْأَلُكَ دِينًا قَيِّمًا وَأَسْأَلُكَ الْعَافِيَةَ مِنْ كُلِّ بَلِيَّةٍ وَأَسْأَلُكَ تَمَامَ الْعَافِيَةِ وَأَسْأَلُكَ دَوَامَ الْعَافِيَةِ وَأَسْأَلُكَ الشُّكْرَ عَلَى الْعَافِيَةِ وَأَسْأَلُكَ الْغِنَى عَنِ النَّاسِ',
+          riwayat: 'Nawadirul Ushul (Doa Abu Dzar)',
+          arti: 'Ya Allah aku minta pada-Mu keimanan yang kekal, hati yang khusyuk, ilmu yang bermanfaat, keyakinan yang sungguh, agama yang tegak, keselamatan dari setiap bencana, kesempurnaan keselamatan, kelanggengan keselamatan, syukur atas keselamatan, dan rasa cukup dari manusia.'
+        },
+        {
+          judul: "Do'a Ketika Ada Petir",
+          arab: 'اللَّهُمَّ لَا تَقْتُلْنَا بِغَضَبِكَ وَلَا تُهْلِكْنَا بِعَذَابِكَ وَعَافِنَا قَبْلَ ذَلِكَ',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Ya Allah janganlah Engkau membunuh kami dengan murka-Mu, dan janganlah Engkau merusak pada kami dengan siksa-Mu, dan Engkau mengampunilah kami dari sebelum itu.'
+        },
+        {
+          judul: "Do'a Perlindungan dari Bencana",
+          arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ وَأَعُوذُ بِكَ مِنَ التَّرَدِّي وَأَعُوذُ بِكَ مِنَ الْغَرَقِ وَالْحَرَقِ وَالْهَرَمِ وَأَعُوذُ بِكَ أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ عِنْدَ الْمَوْتِ وَأَعُوذُ بِكَ أَنْ أَمُوتَ فِي سَبِيلِكَ مُدْبِرًا وَأَعُوذُ بِكَ أَنْ أَمُوتَ لَدِيغًا',
+          riwayat: 'HR. Abu Dawud',
+          arti: 'Ya Allah sesungguhnya aku berlindung pada Engkau dari reruntuhan (longsor), tergelincir, tenggelam, terbakar, dan pikun tak berdaya; berlindung dari syaitan yang menjerumuskanku ketika akan mati; berlindung dari mati dalam keadaan berbalik arah (murtad); dan berlindung dari mati karena tersengat binatang berbisa.'
+        }
+      ],
+      6: [
+        {
+          judul: "Do'a Perlindungan dari Penganiayaan",
+          arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْفَقْرِ وَالْقِلَّةِ وَالذِّلَّةِ وَأَنْ أَظْلِمَ أَوْ أُظْلَمَ',
+          riwayat: 'HR. Ibnu Majah',
+          arti: 'Ya Allah sesungguhnya aku berlindung pada Engkau dari kefakiran, dan sedikit, dan kehinaan, dan dari bahwa aku menganiaya atau dianiaya.'
+        },
+        {
+          judul: "Do'a Ketika Takut pada Orang Kafir / Musuh",
+          arab: 'اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ',
+          riwayat: 'HR. Abu Dawud',
+          arti: 'Ya Allah kami menjadikan kepada-Mu di dalam leher mereka (menguasai mereka), dan kami berlindung pada Engkau dari kejelekan mereka.'
+        },
+        {
+          judul: "Do'a Bertempat di Tempat yang Baru",
+          arab: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+          riwayat: 'HR. Muslim',
+          arti: 'Aku berlindung dengan beberapa kalimatnya Allah yang sempurna dari sejelek-jeleknya yang Allah ciptakan.'
+        },
+        {
+          judul: "Do'a Ketika Mimpi Baik dan Mimpi Jelek",
+          arab: 'Sesudah Mimpi Baik:\nالْحَمْدُ لِلَّهِ\n\nSesudah Mimpi Jelek (dan tidak boleh diceritakan):\nاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّهَا',
+          riwayat: "HR. At-Tirmidzi",
+          arti: 'Mimpi Baik: Segala puji bagi Allah. | Mimpi Jelek: Ya Allah sesungguhnya aku berlindung pada Engkau dari sejelek-jeleknya mimpi.'
+        },
+        {
+          judul: "Do'a Minta Surga Firdaus",
+          arab: 'اللَّهُمَّ إِنَّا نَسْأَلُكَ الْجَنَّةَ (الْفِرْدَوْسَ) وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ وَنَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ',
+          riwayat: 'HR. Ahmad',
+          arti: 'Ya Allah sesungguhnya kami minta pada Engkau pada surga (Firdaus), dan pada sesuatu yang bisa mendekatkan pada surga yaitu dari ucapan atau amalan, dan kami berlindung pada Engkau dari neraka, dan pada sesuatu yang bisa mendekatkan pada neraka.'
+        },
+        {
+          judul: "Do'a Pengayoman",
+          arab: 'اللَّهُمَّ أَنْجِ أَئِمَّتَنَا اللَّهُمَّ أَنْجِ جَمَاعَتَنَا اللَّهُمَّ انْصُرْ أَئِمَّتَنَا اللَّهُمَّ انْصُرْ جَمَاعَتَنَا اللَّهُمَّ بَارِكْ أَئِمَّتَنَا اللَّهُمَّ بَارِكْ جَمَاعَتَنَا اللَّهُمَّ أَصْلِحْ أَئِمَّتَنَا اللَّهُمَّ أَصْلِحْ جَمَاعَتَنَا اللَّهُمَّ اشْفِ أَئِمَّتَنَا اللَّهُمَّ اشْفِ جَمَاعَتَنَا اللَّهُمَّ احْفَظْ أَئِمَّتَنَا اللَّهُمَّ احْفَظْ جَمَاعَتَنَا اللَّهُمَّ نَجِّنَا وَأَهْلِينَا وَأَئِمَّتَنَا وَجَمَاعَتَنَا مِنَ الْقَوْمِ الظَّالِمِينَ وَأَعْمَالِهِمْ',
+          riwayat: "Do'a Jama'ah",
+          arti: 'Ya Allah Engkau menyelamatkan pada imam kami dan jamaah kami, menolong imam kami dan jamaah kami, memberi barokah imam kami dan jamaah kami, memperbaiki imam kami dan jamaah kami, menyembuhkan imam kami dan jamaah kami, menjaga imam kami dan jamaah kami, dan selamatkan kami, keluarga kami, imam kami, serta jamaah kami dari kaum yang dzolim dan perbuatan mereka.'
+        },
+        {
+          judul: "Do'a Maskumambang Sapu Jagat",
+          arab: 'اللَّهُمَّ اهْدِنَا وَاهْدِ هَؤُلَاءِ الْأَنْدُنِيسِيِّينَ وَمَنْ مَعَهُمْ لِلْإِيمَانِ وَالْإِسْلَامِ وَالْجَمَاعَةِ وَالنَّصِيحَةِ وَالْأَخْلَاقِ الْحَسَنَةِ وَالْأَعْمَالِ الصَّالِحَةِ وَأَلِّفْ بَيْنَهُمْ وَفِي تِلْكَ الْهِدَايَةِ فَارْزُقْهُمْ وَبَارِكْ لَهُمْ',
+          riwayat: "Do'a Sapu Jagat",
+          arti: 'Ya Allah semoga Engkau menunjukkan kepada kami dan kepada masyarakat Indonesia, dan orang yang di sekitarnya, ditunjukkan pada keimanan, Islam, jamaah, nasehat, akhlak yang baik, amalan yang baik, dan semoga Engkau merukunkan mereka sebab hidayah, dan semoga Engkau memberi rezeki serta barokah kepada mereka.'
+        }
+      ]
+    };
+
+    const DOA_MURAJAAH_DASAR = [
+      "Do'a akan dan bangun tidur", "Do'a akan dan selesai makan", "Do'a kebaikan dunia dan akhirot",
+      "Do'a untuk kedua orang tua", "Do'a masuk dan keluar WC", "Do'a dan dzikir sesudah sholat",
+      "Do'a ketetapan iman", "Do'a minta ilmu yang manfaat", "Do'a minta ilham yang baik",
+      "Do'a menjenguk orang sakit", "Do'a memakai pakaian baru", "Do'a naik kendaraan",
+      "Do'a lailatul qodar", "Do'a masuk dan keluar rumah", "Do'a pagi dan sore",
+      "Do'a masuk dan keluar masjid", "Do'a memakai pakaian", "Do'a ketika berbuka puasa",
+      "Do'a mohon kesabaran", "Do'a mohon kesehatan", "Do'a ketika bersin",
+      "Do'a ketika ada angin kencang", "Do'a masuk pasar", "Do'a berlindung dari syirik",
+      "Do'a berlindung dari siksa kubur"
+    ];
+
+    const DALIL_DATA = {
+      5: [
+        {
+          kategori: '1. Kewajiban Beribadah kepada Alloh, Beragama Islam & Menetapi QHJ',
+          items: [
+            {
+              sub: 'A. Kewajiban Ibadah Kepada Alloh',
+              arab: 'وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ ﴿QS. Adz-Dzariyat: 56﴾\nوَاعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ الْيَقِينُ ﴿QS. Al-Hijr: 99﴾',
+              arti: 'Dan tidaklah Aku ciptakan jin dan manusia kecuali untuk menyembah kepada-Nya. | Dan engkau menyembahlah pada Tuhanmu sehingga kematian datang padamu.'
+            },
+            {
+              sub: 'B. Kewajiban Beragama Islam',
+              arab: 'إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ ﴿QS. Ali Imran: 19﴾\nيَا أَيُّهَا الَّذِينَ آمَنُوا ادْخُلُوا فِي السِّلْمِ كَافَّةً ﴿QS. Al-Baqarah: 208﴾',
+              arti: 'Sesungguhnya agama di sisi Alloh adalah agama Islam. | Wahai orang-orang yang beriman kalian masuklah ke dalam Islam dengan keseluruhan.'
+            },
+            {
+              sub: "C. Kewajiban Qur'an Hadits Jama'ah",
+              arab: 'تَرَكْتُ فِيكُمْ أَمْرَيْنِ لَنْ تَضِلُّوا مَا تَمَسَّكْتُمْ بِهِمَا كِتَابَ اللَّهِ وَسُنَّةَ نَبِيِّهِ ﴿HR. Malik﴾\nوَإِنَّ هَذِهِ الْمِلَّةَ سَتَفْتَرِقُ عَلَى ثَلَاثٍ وَسَبْعِينَ ثِنْتَانِ وَسَبْعُونَ فِي النَّارِ وَوَاحِدَةٌ فِي الْجَنَّةِ وَهِيَ الْجَمَاعَةُ ﴿HR. Abu Dawud﴾',
+              arti: "Telah aku tinggalkan dua perkara di dalam kalian, kalian tidak akan tersesat selama berpegang teguh pada keduanya, yaitu Kitab Alloh (Al-Qur'an) dan Sunnah Nabi (Al-Hadits). | Dan sesungguhnya agama Islam ini akan berpecah belah menjadi 73 golongan, yang 72 masuk ke neraka, dan yang satu masuk ke surga yaitu Jama'ah."
+            }
+          ]
+        },
+        {
+          kategori: '2. Dalil Lima Bab',
+          items: [
+            {
+              sub: 'A. Mengaji',
+              arab: 'يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ﴿QS. Al-Mujadilah: 11﴾\nطَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ ﴿HR. Ibnu Majah﴾',
+              arti: 'Allah mengangkat derajat orang-orang yang beriman dari kalian dan juga orang-orang yang diberi ilmu. | Mencari ilmu itu wajib bagi setiap orang Islam.'
+            },
+            {
+              sub: 'B. Mengamal',
+              arab: 'وَتِلْكَ الْجَنَّةُ الَّتِي أُورِثْتُمُوهَا بِمَا كُنتُمْ تَعْمَلُونَ ﴿QS. Az-Zukhruf: 72﴾\nمَنْ عَمِلَ صَالِحًا فَلِنَفْسِهِ وَمَنْ أَسَاءَ فَعَلَيْهَا ﴿QS. Fussilat: 46﴾\nمَنْ عَمِلَ عَمَلًا لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ ﴿HR. Al-Bukhari﴾',
+              arti: 'Dan demikian itu surga diwariskan sebab apa-apa yang kalian amalkan. | Barang siapa beramal baik bermanfaat untuk dirinya, barang siapa beramal jelek berat atas dirinya. | Barang siapa beramal suatu amalan yang tidak ada dari perkaraku Nabi, maka amalan tersebut ditolak.'
+            },
+            {
+              sub: 'C. Membela',
+              arab: 'انفِرُوا خِفَافًا وَثِقَالًا وَجَاهِدُوا بِأَمْوَالِكُمْ وَأَنفُسِكُمْ فِي سَبِيلِ اللَّهِ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ ﴿QS. At-Taubah: 41﴾',
+              arti: 'Kalian berangkatlah (jihad) dengan keadaan ringan dan berat, dan jihadlah dengan harta dan diri kalian di dalam agamanya Allah karena demikian itu lebih baik bagi kalian.'
+            },
+            {
+              sub: "D. Sambung Jama'ah",
+              arab: 'وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا ﴿QS. Ali Imran: 103﴾\nعَلَيْكُمْ بِالْجَمَاعَةِ وَإِيَّاكُمْ وَالْفُرْقَةَ ﴿HR. At-Tirmidzi﴾',
+              arti: 'Berpegang teguhlah kepada tali Allah dengan berjamaah dan janganlah berpecah belah berfirqoh. | Tetapilah jamaah dan jauhilah firqoh.'
+            },
+            {
+              sub: "E. Tho'at",
+              arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنكُمْ ﴿QS. An-Nisa: 59﴾\nمَنْ أَطَاعَنِي فَقَدْ أَطَاعَ اللَّهَ وَمَنْ عَصَانِي فَقَدْ عَصَى اللَّهَ وَمَنْ يُطِعِ الْأَمِيرَ فَقَدْ أَطَاعَنِي وَمَنْ يَعْصِ الْأَمِيرَ فَقَدْ عَصَانِي ﴿HR. Al-Bukhari﴾',
+              arti: 'Wahai orang-orang yang beriman taatlah kepada Allah, Rasul-Nya dan Ulil Amri dari kalian. | Barang siapa taat kepadaku Nabi maka ia taat kepada Allah, barang siapa taat kepada Amirku maka ia taat kepadaku.'
+            }
+          ]
+        },
+        {
+          kategori: '3. Dalil Empat Tali Keimanan',
+          items: [
+            {
+              sub: 'A. Bersyukur',
+              arab: 'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ ﴿QS. Ibrahim: 7﴾\nمَنْ لَمْ يَشْكُرِ النَّاسَ لَمْ يَشْكُرِ اللَّهَ ﴿HR. Ahmad﴾',
+              arti: 'Niscaya jika kalian bersyukur, maka Aku (Alloh) akan menambah nikmat kepada kalian, dan jika kalian kufur maka siksaan-Ku sangat berat. | Barang siapa belum bersyukur kepada manusia, maka ia belum bersyukur kepada Alloh.'
+            },
+            {
+              sub: 'B. Mengagungkan',
+              arab: 'وَمَن يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِن تَقْوَى الْقُلُوبِ ﴿QS. Al-Hajj: 32﴾',
+              arti: "Barang siapa yang mengagungkan pada sya'airulloh (tanda-tanda keagungan Alloh), maka sesungguhnya demikian itu menunjukkan ketakwaan hati."
+            },
+            {
+              sub: 'C. Mempersungguh',
+              arab: 'وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ﴿QS. Al-Ankabut: 69﴾',
+              arti: 'Dan barang siapa yang mempersungguh dalam urusan kami Alloh, sungguh kami akan menunjukkan mereka ke jalan kami.'
+            },
+            {
+              sub: "D. Berdo'a",
+              arab: 'ادْعُونِي أَسْتَجِبْ لَكُمْ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ ﴿QS. Ghafir: 60﴾',
+              arti: 'Berdoalah kalian kepada-Ku (Alloh) niscaya Aku kabulkan doa kalian; sesungguhnya orang-orang yang sombong dari beribadah kepada-Ku akan masuk neraka Jahannam dalam keadaan hina.'
+            }
+          ]
+        }
+      ],
+      6: [
+        {
+          kategori: '1. Dalil Tri Sukses Generus',
+          items: [
+            {
+              sub: 'A. Akhlakul Karimah',
+              arab: 'وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ ﴿QS. Al-Qalam: 4﴾\nإِنَّمَا بُعِثْتُ لِأُتَمِّمَ صَالِحَ الْأَخْلَاقِ ﴿HR. Ahmad﴾',
+              arti: 'Dan sesungguhnya engkau Muhammad niscaya atas budi pekerti yang luhur. | Sesungguhnya aku Muhammad diutus untuk menyempurnakan baiknya budi pekerti.'
+            },
+            {
+              sub: 'B. Alim Faqih',
+              arab: 'فَقِيهٌ وَاحِدٌ أَشَدُّ عَلَى الشَّيْطَانِ مِنْ أَلْفِ عَابِدٍ ﴿HR. Ibnu Majah﴾\nقَالَ عُمَرُ: تَفَقَّهُوا قَبْلَ أَنْ تُسَوَّدُوا ﴿HR. Al-Bukhari﴾',
+              arti: 'Satu orang yang faham itu lebih berat bagi syaitan untuk menggoda daripada seribu orang ahli ibadah. | Umar berkata: Kalian memahamkanlah diri kalian sebelum kalian dijadikan pengurus.'
+            },
+            {
+              sub: 'C. Mandiri',
+              arab: 'أَعْظَمُ النَّاسِ هَمًّا الْمُؤْمِنُ الَّذِي يَهُمُّ بِأَمْرِ دُنْيَاهُ وَآخِرَتِهِ ﴿HR. Ibnu Majah﴾\nأَجْمِلُوا فِي طَلَبِ الدُّنْيَا فَإِنَّ كُلًّا مُيَسَّرٌ لِمَا خُلِقَ لَهُ ﴿HR. Ibnu Majah﴾',
+              arti: 'Lebih besar cita-citanya manusia adalah orang mukmin yang bercita-cita dengan perkara dunianya dan akhiratnya. | Berbuat baiklah dalam mencari dunia, maka sesungguhnya semuanya dimudahkan dalam melaksanakannya.'
+            }
+          ]
+        },
+        {
+          kategori: "2. Dalil Enam Thobiat Luhur Jama'ah",
+          items: [
+            {
+              sub: 'A. Rukun',
+              arab: 'وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ إِذْ كُنتُمْ أَعْدَاءً فَأَلَّفَ بَيْنَ قُلُوبِكُمْ فَأَصْبَحْتُم بِنِعْمَتِهِ إِخْوَانًا ﴿QS. Ali Imran: 103﴾\nوَمَنْ سَتَرَ عَلَى مُسْلِمٍ فِي الدُّنْيَا سَتَرَ اللَّهُ عَلَيْهِ فِي الدُّنْيَا وَالْآخِرَةِ ﴿HR. At-Tirmidzi﴾',
+              arti: 'Ingatlah nikmat Allah atas kalian ketika kalian bermusuhan lalu Allah menyatukan hati kalian sehingga menjadi bersaudara. | Barang siapa menutupi rahasia orang Islam di dunia, Allah akan menutupi rahasianya di dunia dan akhirat.'
+            },
+            {
+              sub: 'B. Kompak',
+              arab: 'إِنَّ اللَّهَ يُحِبُّ الَّذِينَ يُقَاتِلُونَ فِي سَبِيلِهِ صَفًّا كَأَنَّهُم بُنْيَانٌ مَّرْصُوصٌ ﴿QS. As-Saff: 4﴾\nالْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا ﴿HR. Muslim﴾',
+              arti: 'Sesungguhnya Allah senang pada orang-orang yang berjuang di jalan-Nya dengan berbaris rapi seakan bangunan yang tersusun kokoh. | Orang iman dengan orang iman lainnya seperti bangunan yang saling menguatkan.'
+            },
+            {
+              sub: 'C. Kerjasama yang Baik',
+              arab: 'وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ ﴿HR. At-Tirmidzi﴾\nوَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ ﴿QS. Al-Ma\'idah: 2﴾',
+              arti: 'Allah menolong hamba-Nya selama hamba itu menolong saudaranya. | Tolong-menolonglah atas kebaikan dan ketaqwaan, jangan tolong-menolong atas dosa dan permusuhan.'
+            },
+            {
+              sub: 'D. Jujur',
+              arab: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ ﴿QS. At-Taubah: 119﴾\nآيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ ﴿HR. Al-Bukhari﴾',
+              arti: 'Wahai orang-orang yang beriman bertaqwalah kepada Allah dan jadilah bersama orang-orang yang jujur. | Tanda orang munafik ada 3: jika berbicara dusta, jika berjanji mengingkari, jika dipercaya berkhianat.'
+            },
+            {
+              sub: 'E. Amanah',
+              arab: 'إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا ﴿QS. An-Nisa: 58﴾\nلَا إِيمَانَ لِمَنْ لَا أَمَانَةَ لَهُ ﴿HR. Ahmad﴾',
+              arti: 'Sesungguhnya Allah memerintahkan kalian menyampaikan amanah kepada ahlinya. | Tidak dikatakan beriman orang yang tidak bisa menjaga amanahnya.'
+            },
+            {
+              sub: 'F. Mujhid Muzhid',
+              arab: 'قَدْ أَفْلَحَ الْمُزْهِدُ الْمُجْهِدُ ﴿HR. Ahmad﴾\nوَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ ﴿QS. Al-A\'raf: 31﴾',
+              arti: 'Sungguh beruntung orang yang muzhid (zuhud/hemat) dan mujhid (bersungguh-sungguh). | Makan dan minumlah dan janganlah berlebih-lebihan (isrof), sesungguhnya Alloh tidak menyukai orang yang berlebih-lebihan.'
+            }
+          ]
+        }
+      ]
+    };
+
+    const DOSA_BESAR_67 = [
+      "Syirik pada Alloh", "Membunuh orang dengan tidak benar", "Sihir", "Meninggalkan sholat 5 waktu",
+      "Tidak mau zakat", "Buka puasa di siang hari pada bulan Romadhon tanpa udzur syar'i",
+      "Tidak mau haji padahal mampu", "Menyakiti atau berani pada orang tua",
+      "Tidak mau menyapa pada keluarga (neng-nengan)", "Zina", "Sodomi", "Makan riba",
+      "Makan harta anak yatim dengan dzolim", "Dusta atas nama Alloh dan Rosul",
+      "Lari dari medan perang", "Imam yang ghos (blawur tingal)", "Sombong", "Saksi palsu",
+      "Minum arak (minuman keras)", "Judi", "Menuduh zina terhadap perempuan yang terjaga",
+      "Khianat atau mencuri harta jarahan", "Mencuri", "Begal (merampas harta orang lain di jalan)",
+      "Sumpah palsu", "Aniaya (mengambil hak orang lain)", "Memalak",
+      "Makan barang harom dengan berbagai cara", "Bunuh diri", "Pendusta",
+      "Jadi juru hukum yang jelek", "Mengambil suap dalam hukum",
+      "Perempuan menyerupai laki-laki ataupun sebaliknya", "Membiarkan keburukan pada keluarganya (Dayus)",
+      "Kencing tanpa cebok", "Pamer (Riya')", "Khianat secara umum", "Undat-undat (mengungkit pemberian)",
+      "Tidak mempercayai takdir", "Cari-cari tahu kesalahan orang lain (Tajassus)", "Mengadu domba",
+      "Suka melaknat", "Ingkar janji", "Percaya dukun dan paranormal",
+      "Istri yang menentang dan durhaka pada suami", "Pelukis gambar menthol (buat patung bernyawa)",
+      "Menangis sambil memukul pipi, merobek pakaian, nyukur rambut, meratapi mayat",
+      "Anggak-anggakan atau sombong antara satu dengan yang lain",
+      "Memfitnah / berbuat tidak baik terhadap orang lemah, budak, binatang ternak, istri",
+      "Menyakiti tetangga", "Menyakiti / mencaci maki orang iman",
+      "Menyakiti hamba Alloh dan memperpanjang keberatan mereka",
+      "Memakai pakaian yang menutup mata kaki dengan tujuan sombong (Isbal)",
+      "Memakai sutra dan emas bagi laki-laki", "Seorang budak lari dari majikan",
+      "Menyembelih hewan selain karena Alloh",
+      "Mengakui sebagai bapak kandungnya kepada orang lain yang bukan bapaknya",
+      "Berdebat dalam urusan Al-Qur'an", "Melarang kelebihan air di ladang untuk dimanfaatkan musafir",
+      "Mengurangi takaran / timbangan", "Merasa aman dari siksa Alloh",
+      "Meninggalkan sholat berjama'ah tanpa udzur", "Terus menerus meninggalkan sholat Jum'at tanpa udzur",
+      "Memberatkan dalam urusan wasiat", "Melakukan tipu daya dan penipuan",
+      "Memata-matai orang Islam dan menunjukkannya pada musuh", "Mencaci maki salah satu Rasul Alloh"
+    ];
+
+    const ADAB_18 = [
+      {
+        judul: "1. Tatakrama Ta'dhim dan Berbuat Baik kepada Kedua Orangtua",
+        poin: [
+          "Mengucapkan salam/menyapa dan menjawab salam.",
+          "Berjabat tangan sambil menundukkan kepala dan mencium tangannya.",
+          "Apabila dipanggil segera menjawab dan mendatangi.",
+          "Bertutur kata dengan bahasa yang halus dan sopan (boso) serta dengan nada suara lebih rendah.",
+          "Mendengarkan dan memperhatikan ketika dinasehati.",
+          "Ketika berjalan di depan orangtua sedikit membungkuk.",
+          "Berpamitan ketika akan keluar rumah.",
+          "Bersyukur atas pemberian orangtua.",
+          "Tidak meminta sesuatu dengan sak dek sak nyet (seketika harus dikabulkan).",
+          "Selalu mendoakan kedua orangtua.",
+          "Mendahulukan kedua orang tua pada saat makan dan minum.",
+          "Mengerjakan dan mentaati perintah-perintah orangtua.",
+          "Membantu meringankan kesibukan / pekerjaan orangtua.",
+          "Menjaga nama baik dan kehormatan kedua orangtua.",
+          "Mendahulukan kepentingan kedua orangtua daripada diri sendiri.",
+          "Tidak memaksakan kehendak (meminta sesuatu tanpa mempertimbangkan kemampuan orangtua).",
+          "Segera meminta maaf apabila melakukan kesalahan/menyakiti hati kedua orangtua.",
+          "Selalu meminta keridloan dan meminta doa yang baik dari kedua orangtua.",
+          "Berusaha mewujudkan harapan dan cita-cita orangtua."
+        ]
+      },
+      {
+        judul: "2. Tatakrama Menghormati Saudara Tua & Menyayangi Saudara Muda",
+        poin: [
+          "Mengucapkan salam/menyapa dan menjawab salam.",
+          "Berjabat tangan sambil agak menundukkan kepala kepada yang lebih tua.",
+          "Segera menjawab dan mendatangi bila dipanggil.",
+          "Bertutur kata dengan bahasa yang baik dan sopan.",
+          "Saling mensyukuri dan saling mendoakan."
+        ]
+      },
+      {
+        judul: "3. Tatakrama Menghormati Guru dan Muballigh-Muballighot",
+        poin: [
+          "Mengucapkan salam/menyapa dan menjawab salam.",
+          "Berjabat tangan dengan cium tangan (perempuan dengan muballighot dan laki-laki dengan muballigh).",
+          "Bertutur kata dengan bahasa yang halus dan sopan (boso).",
+          "Mendengarkan dan memperhatikan ketika menerima materi pelajaran.",
+          "Ketika berjalan di depan guru atau muballigh-muballighot sedikit membungkuk.",
+          "Bersyukur dan mendoakan kepada guru dan muballigh-muballighot.",
+          "Bila menunjukkan sesuatu menggunakan ibu jari kanan."
+        ]
+      },
+      {
+        judul: "4. Tatakrama Bergaul dengan Teman",
+        poin: [
+          "Mengucapkan salam/menyapa dan menjawab salam.",
+          "Berjabat tangan dengan lembut ketika bertemu.",
+          "Bertutur kata dengan bahasa yang baik dan sopan (papan, empan, adepan).",
+          "Menghindari gurauan yang berlebihan dan gojlog-gojlogan.",
+          "Tidak memanggil dengan panggilan/julukan yang tidak baik/dibenci.",
+          "Tidak mengejek, menghina, menggunjing, maupun mengadu domba.",
+          "Menghargai pendapat dan karya teman."
+        ]
+      },
+      {
+        judul: "5. Tatakrama Ketika di Masjid",
+        poin: [
+          "Membaca doa ketika masuk dan keluar masjid.",
+          "Sholat sunah tahiyatul masjid.",
+          "Duduk dengan tenang, tidak bergurau, dan tidak ramai dalam masjid."
+        ]
+      },
+      {
+        judul: "6. Tatakrama Ketika di Tempat Pengajian dan Sekolah",
+        poin: [
+          "Menjaga kebersihan dan kerapihan kelas.",
+          "Mengikuti proses pembelajaran dengan tenang dan penuh perhatian."
+        ]
+      },
+      {
+        judul: "7. Tatakrama Terhadap Lingkungan dan Alam Sekitar",
+        poin: [
+          "Membuang sampah pada tempatnya.",
+          "Tidak merusak tanaman.",
+          "Tidak menyakiti hewan piaraan."
+        ]
+      },
+      {
+        judul: "8. Tatakrama Terhadap Ulil Amri",
+        poin: [
+          "Mengucapkan salam atau menyapa dengan ramah ketika berpapasan.",
+          "Berjabat tangan sambil menundukkan kepala dan mencium tangannya.",
+          "Bertutur kata dengan bahasa yang halus, baik dan sopan (boso).",
+          "Bila melintas di depannya mengucapkan permisi sambil agak membungkukkan badan.",
+          "Bila menunjukkan sesuatu menggunakan ibu jari tangan kanan.",
+          "Mendengarkan nasehat dan mengerjakan/mentaati perintah-perintahnya.",
+          "Bersyukur dan mendoakan kepada Ulil Amri."
+        ]
+      },
+      {
+        judul: "9. Tatakrama Bertamu / Diajak Bertamu dan Kedatangan Tamu",
+        poin: [
+          "Ketika bertamu: berpakaian rapi & sopan, mengetuk pintu dengan salam, berjabat tangan dengan tuan rumah, duduk tenang, makan/minum setelah dipersilahkan, dan tidak merusak barang tuan rumah.",
+          "Menyambut tamu: dengan wajah ceria, berjabat tangan sambil cium tangan, tidak ikut nimbrung pembicaraan tamu, dan menjaga kenyamanan tamu."
+        ]
+      },
+      {
+        judul: "10. Tatakrama Berpakaian",
+        poin: [
+          "Memakai pakaian rapi, sopan dan benar menurut syariat Islam.",
+          "Memahami ciri-ciri pakaian syar'i laki-laki dan perempuan."
+        ]
+      },
+      {
+        judul: "11. Tatakrama Tidur",
+        poin: [
+          "Membaca doa sebelum tidur dan setelah bangun tidur.",
+          "Tidur dengan terlentang atau miring ke kanan, dan tidak tengkurap.",
+          "Tidak tidur di tempat yang membahayakan.",
+          "Merapikan kembali tempat tidur setelah bangun tidur."
+        ]
+      },
+      {
+        judul: "12. Tatakrama Ketika Menguap",
+        poin: [
+          "Menutup mulut.",
+          "Tidak bersuara dan tidak mengeluarkan kata-kata yang dibuat-buat."
+        ]
+      },
+      {
+        judul: "13. Tatakrama Ketika Bersin",
+        poin: [
+          "Menutup mulut dan tidak mempermainkan suara.",
+          "Berdoa setelah bersin (Alhamdulillah) dan menjawab doanya orang bersin (Yarhamukallah)."
+        ]
+      },
+      {
+        judul: "14. Tatakrama Terhadap Kerabat",
+        poin: [
+          "Mengenal silsilah dan menyambung kerabat.",
+          "Berjabat tangan dengan lembut ketika bertemu.",
+          "Bertutur kata dengan bahasa yang halus, baik dan sopan (boso).",
+          "Mengutamakan perhatian terhadap kerabat, akrab dan menyaudara (nyemanak).",
+          "Saling titip salam dan mendoakan."
+        ]
+      },
+      {
+        judul: "15. Tatakrama Terhadap Tetangga",
+        poin: [
+          "Mengucapkan salam/menyapa dengan ramah & bertutur kata sopan (papan, empan, adepan).",
+          "Tidak mengejek, menghina, menggunjing, maupun mengadu domba.",
+          "Bila meminjam sesuatu segera mengembalikan dengan baik.",
+          "Tidak kikir/pelit, menghargai pemberian tetangga, dan tidak pamer.",
+          "Tidak mengganggu tetangga yang istirahat, menjenguk bila sakit, membantu bila punya hajat, dan bertakziah bila ada yang meninggal."
+        ]
+      },
+      {
+        judul: "16. Tatakrama Bersepeda",
+        poin: [
+          "Mengucapkan salam atau menyapa/permisi ketika berpapasan dengan pejalan kaki/orang duduk.",
+          "Tidak ngebut / ugal-ugalan di jalan, terutama ketika melewati gang.",
+          "Tidak berboncengan tiga anak atau lebih."
+        ]
+      },
+      {
+        judul: "17. Tatakrama Ketika Makan Bersama",
+        poin: [
+          "Duduk dengan sopan dan mendahulukan yang lebih tua.",
+          "Tidak mengambil makanan hidangan dengan sendok yang sudah dipakai makan.",
+          "Makan dengan tangan kanan, mengambil secukupnya (dari tepi & terdekat) dan dihabiskan.",
+          "Tidak berbicara saat mulut penuh, mengunyah dengan bibir tertutup tanpa suara.",
+          "Tidak terdengar suara sendok/garpu/piring, tidak melakukan hal tabu (kentut, sendawa keras, dahak), dan menutup mulut saat membersihkan gigi."
+        ]
+      },
+      {
+        judul: "18. Tatakrama Mencari Ilmu",
+        poin: [
+          "Memakai pakaian rapi, bersih dan suci serta membawa kitab yang dimanqulkan.",
+          "Datang lebih awal, menata tempat mengaji, duduk rapi dan meletakkan kitab di dampar.",
+          "Memperhatikan dan menghadap ke arah guru (tidak nyingkur), tidak bergurau, makan/minum atau saur manuk.",
+          "Selesai pengajian merapikan dampar, bersyukur, dan bersalaman dengan guru/muballigh-muballighot."
+        ]
+      }
+    ];
+
+    const MATERI_POKOK = {
+      4: [
+        { materi: "a. Baca Huruf Al-Qur'an", sem1: "Al-Qur'an juz 30 • Tajwid", sem2: "Al-Qur'an juz 1 dan 2 • Tajwid" },
+        { materi: "b. Tulis Huruf Arab", sem1: "Latihan makna pegon", sem2: "Latihan makna pegon dan kode-kodenya" },
+        { materi: "c. Hafalan Surat Al-Qur'an", sem1: "Surat An-Nas – Al-Qodr, Surat Al-Alaq, Surat At-Tin", sem2: "Surat An-Nas – Al-Qodr, Surat Asy-Syarh" },
+        { materi: "d. Hafalan Do'a Harian", sem1: "Asmaul Husna 1–90, Do'a sujud Al-Qur'an, Kumpulan do'a Nabi Muhammad, Do'a berlindung dari sifat munafiq", sem2: "Asmaul Husna 1–99, Do'a agar bisa bersyukur, Do'a berlindung dari jeleknya pendengaran/ucapan, Do'a berlindung dari sifat pelit & penakut" },
+        { materi: "e. Materi Dasar Keagamaan", sem1: "Dasar Aqidah, Rukun Iman/Islam/Ihsan, Wajibnya taat & haromnya maksiat, Halal & harom, Kemurnian ibadah, Sholat sunah rowatib & dhuha, Ilmu manqul/musnad/muttashil, Mandi junub", sem2: "Pengertian Qur'an Hadis Jama'ah, Thoharoh & Sholat, Puasa Romadhon & kefadholannya, Hukum mahrom, Aurot, Hukum haid, mani, madzi, wadhi" },
+        { materi: "f. Faham Surga Neraka", sem1: "Amalan baik berpahala, 6 Alam kehidupan manusia", sem2: "Amalan jelek berdosa, Tujuan ibadah" },
+        { materi: "g. Faham Al-Qur'an Al-Hadis", sem1: "Kewajiban ibadah, Rukun Iman, Halal-harom, Taat & maksiat, Batas mahrom, Manqul-musnad-muttashil", sem2: "Rukun Islam, Qur'an Hadist Jama'ah, Suci & najis (thoharoh), Kemurnian ibadah, Hukum haid, mani, madzi, wadhi" },
+        { materi: "h. Faham Jama'ah", sem1: "5 Bab, 4 Tali Keimanan, 3 Sukses Generus", sem2: "6 Thobiat Luhur, Pengertian dan wajibnya jama'ah" },
+        { materi: "i. Praktik Ibadah", sem1: "Wudhu, Sholat, Menjaga kesucian, Dzikir selesai sholat, Puasa Romadhon, Sholat rowatib, Sholat Dhuha", sem2: "Buang air kecil/besar, Mensucikan najis setelah buang air, Sholat berjama'ah, Doa-doa dihafal, Menjaga pergaulan L/P, Berpakaian syar'i, Mandi junub" },
+        { materi: "j. Akhlaq", sem1: "Pribadi, Keluarga, Ulil Amri, Guru, dan Mubaligh-Mubalighot", sem2: "Masyarakat, Lingkungan dan alam sekitar" },
+        { materi: "k. Adab / Tatakrama", sem1: "Ta'dhim orangtua, Hormat tua sayang muda, Hormat guru/mubaligh, Bergaul dengan teman, Ulil amri, Bertamu, Berpakaian, Kerabat, Tetangga", sem2: "Di masjid, Tempat pengajian & sekolah, Lingkungan & alam, Tidur, Menguap, Bersin, Bersepeda, Makan bersama, Mencari ilmu" },
+        { materi: "l. Mandiri", sem1: "Kemandirian pribadi, Kemandirian dalam keluarga", sem2: "Kemandirian dalam lingkungan Jama'ah dan sekolah" }
+      ],
+      5: [
+        { materi: "a. Baca Huruf Al-Qur'an", sem1: "Al-Qur'an juz 3 dan 4 • Tajwid", sem2: "Al-Qur'an juz 5 dan 6 • Tajwid" },
+        { materi: "b. Tulis Huruf Arab", sem1: "Terampil menulis Arab", sem2: "Terampil menulis makna pegon" },
+        { materi: "c. Hafalan Surat Al-Qur'an", sem1: "Surat An-Nas – Asy-Syarh, Surat Ad-Dhuha, Surat Al-Lail", sem2: "Surat An-Nas – Asy-Syarh, Surat Asy-Syams, Surat Al-Balad" },
+        { materi: "d. Hafalan Do'a Harian", sem1: "Do'a minta dimudahkan segala urusan, Do'a minta dipilihkan sesuatu yang baik, Do'a minta 10 kebaikan", sem2: "Do'a ketika ada petir, Do'a perlindungan dari bencana, Menerampilkan hafalan do'a jenjang sebelumnya" },
+        { materi: "e. Hafalan Dalil-Dalil", sem1: "Kewajiban beribadah kepada Alloh, Lima Bab", sem2: "Empat Tali Keimanan" },
+        { materi: "f. Materi Dasar Keagamaan", sem1: "Dasar Aqidah, Rukun Iman/Islam/Ihsan, Taat & maksiat, Halal & harom, Kemurnian ibadah, Rowatib/Dhuha/Tahajud, Manqul/Musnad/Muttashil, Mandi junub", sem2: "Pengertian QHJ, Thoharoh & Sholat, Puasa Romadhon, Hukum mahrom, Hukum haid/mani/madzi/wadhi, Aurot" },
+        { materi: "g. Materi Al-Qur'an", sem1: "Surat Al-Balad – Az-Zalzalah", sem2: "Surat Al-Adiyat – An-Nas" },
+        { materi: "h. Materi Al-Hadis", sem1: "K. Sholah (Bab Thoharoh)", sem2: "K. Sholah (Bab Sholat & Bab Dzikir sesudah sholat)" },
+        { materi: "i. Faham Surga Neraka", sem1: "Amalan baik berpahala, 6 Alam kehidupan manusia, Sakdermo karna Alloh", sem2: "Amalan jelek berdosa, Tujuan ibadah" },
+        { materi: "j. Faham Al-Qur'an Al-Hadis", sem1: "Kewajiban ibadah, Rukun Iman, Halal-harom, Taat-maksiat, Mahrom, Manqul-musnad-muttashil, Haromnya bid'ah/syirik/khurofat/takhayul & adat jahiliyah", sem2: "Rukun Islam, QHJ, Thoharoh, Kemurnian ibadah, Haid/mani/madzi/wadhi, Macam dosa besar & akibatnya" },
+        { materi: "k. Faham Jama'ah", sem1: "5 Bab, 4 Tali Keimanan, 3 Sukses Generus, Struktur kepengurusan (Ulil Amri, 4S+KU), Pengertian & wajibnya budi luhur", sem2: "6 Thobiat Luhur, Wajibnya jama'ah, 5 Syarat kerukunan, Fathonah-bithonah-budi luhur, 4 Maqodirulloh" },
+        { materi: "l. Praktik Ibadah", sem1: "Wudhu, Sholat, Kesucian, Dzikir, Puasa, Rowatib, Dhuha, Do'a & Sholat malam/tahajjud", sem2: "Buang air & istinja', Sholat berjama'ah, Doa dihafal, Pergaulan L/P, Berpakaian syar'i, Mandi junub, Menjaga diri dari lahan/maksiat/harom" },
+        { materi: "m. Akhlaq, Adab & Mandiri", sem1: "Akhlaq Pribadi, Keluarga, Ulil Amri; Adab 1–9; Kemandirian Pribadi & Keluarga", sem2: "Akhlaq Masyarakat & Alam; Adab 10–18; Kemandirian Jama'ah & Sekolah" }
+      ],
+      6: [
+        { materi: "a. Baca Huruf Al-Qur'an", sem1: "Al-Qur'an juz 7 dan 8 • Tajwid", sem2: "Al-Qur'an juz 9, 10, dan 11 • Tajwid" },
+        { materi: "b. Tulis Huruf Arab", sem1: "Terampil menulis Arab", sem2: "Terampil menulis makna pegon" },
+        { materi: "c. Hafalan Surat Al-Qur'an", sem1: "Surat An-Nas – Al-Balad, Surat Al-Fajr, Surat Al-Ghosiyah", sem2: "Surat An-Nas – Al-Balad, Surat Al-A'la, Surat At-Thoriq" },
+        { materi: "d. Hafalan Do'a Harian", sem1: "Do'a perlindungan dari penganiayaan, Do'a takut pada orang kafir, Do'a bertempat di tempat baru, Do'a mimpi baik & jelek", sem2: "Do'a minta surga firdaus, Do'a pengayoman, Do'a maskumambang sapu jagat, Menerampilkan do'a jenjang sebelumnya" },
+        { materi: "e. Hafalan Dalil-Dalil", sem1: "Tri Sukses Generus", sem2: "Enam Thobiat Luhur" },
+        { materi: "f. Materi Dasar Keagamaan", sem1: "Dasar Aqidah, Rukun Iman/Islam/Ihsan, Taat & maksiat, Halal & harom, Kemurnian ibadah, Rowatib/Dhuha/Tahajud, Manqul/Musnad/Muttashil, Mandi junub", sem2: "Pengertian QHJ, Thoharoh & Sholat, Puasa Romadhon, Hukum mahrom, Hukum haid/mani/madzi/wadhi, Aurot" },
+        { materi: "g. Materi Al-Qur'an", sem1: "Surat Al-Balad – Az-Zalzalah (dan An-Naba' – Al-Fajr)", sem2: "Surat Al-Adiyat – An-Nas" },
+        { materi: "h. Materi Al-Hadis", sem1: "K. Adab (Bab kasih sayang, sabar, pemaaf, ramah tamah)", sem2: "K. Adab (Rendah hati, 6 thobiat luhur, birrul walidain)" },
+        { materi: "i. Faham Surga, Neraka, QHJ & Jama'ah", sem1: "Surga neraka, 6 Alam, Sakdermo; Kewajiban ibadah, Iman, Halal-harom, Bid'ah/syirik/jahiliyah; 5 Bab, 4 Tali, 3 Sukses, 4S+KU, Budi luhur", sem2: "Tujuan ibadah; Islam, QHJ, Thoharoh, Haid/mani/madzi/wadhi, 67 Dosa Besar; 6 Thobiat Luhur, Wajibnya jama'ah, 5 Syarat kerukunan, Fathonah-bithonah, 4 Maqodirulloh" },
+        { materi: "j. Praktik Ibadah", sem1: "Wudhu, Sholat, Kesucian, Dzikir, Puasa, Rowatib, Dhuha, Sholat malam/tahajjud", sem2: "Buang air & istinja', Sholat berjama'ah, Doa dihafal, Pergaulan L/P, Berpakaian syar'i, Mandi junub, Menjaga diri dari lahan/maksiat/harom" },
+        { materi: "k. Akhlaq, Adab & Mandiri", sem1: "Akhlaq Pribadi, Keluarga, Ulil Amri; Adab 1–9; Kemandirian Pribadi & Keluarga", sem2: "Akhlaq Masyarakat & Alam; Adab 10–18; Kemandirian Jama'ah & Sekolah (termasuk membantu orang tua & mengasuh adik)" }
+      ]
+    };
+
+    const BUKU_PENGHUBUNG_LIST = {
+      4: [
+        { kat: "A. Baca Huruf Al-Qur'an", items: ["Al-Qur'an juz 30", "Al-Qur'an juz 1 dan 2", "Tajwid"] },
+        { kat: "B. Tulis Huruf Arab", items: ["Latihan makna pegon dan kode-kodenya"] },
+        { kat: "C. Hafalan Surat Al-Qur'an", items: ["Surat An-Nas – Al-Qodr", "Surat Al-Alaq", "Surat At-Tin", "Surat Asy-Syarh"] },
+        { kat: "D. Hafalan Do'a-Do'a Harian", items: ["Asmaul Husna 1 – 99", "Menerampilkan do'a sebelumnya", "Do'a sujud Al-Qur'an", "Kumpulan do'a Nabi Muhammad", "Do'a berlindung dari sifat munafiq", "Do'a agar bisa bersyukur", "Do'a berlindung dari jeleknya pendengaran, ucapan, dll", "Do'a berlindung dari sifat pelit dan penakut"] },
+        { kat: "E. Faham Surga Neraka", items: ["Mengetahui perbuatan baik yang berpahala", "Mengetahui perbuatan jelek yang menimbulkan dosa", "Mengetahui 6 Alam kehidupan manusia", "Mengetahui tujuan ibadah"] },
+        { kat: "F. Faham Al-Qur'an Al-Hadis", items: ["Mengetahui kewajiban beribadah kepada Alloh", "Mengetahui dan hafal Rukun Iman", "Mengetahui dan hafal Rukun Islam", "Mengetahui Qur'an Hadist Jama'ah", "Mengetahui halal – harom", "Mengetahui taat dan maksiat", "Mengetahui suci dan najis (thoharoh)", "Mengetahui batas-batas mahrom", "Mengetahui kemurnian ibadah berdasar Qur'an Hadis", "Mengetahui ilmu manqul, musnad, muttashil", "Mengetahui hukum haid, mani, madzi, dan wadhi"] },
+        { kat: "G. Faham Jama'ah", items: ["Mengetahui dan hafal 5 Bab", "Mengetahui dan hafal 4 Tali Keimanan", "Mengetahui dan hafal 3 Sukses Generus", "Mengetahui dan hafal 6 Thobiat Luhur", "Mengetahui pengertian dan wajibnya jama'ah"] },
+        { kat: "H. Praktik Ibadah", items: ["Praktik Wudhu beserta do'a", "Praktik Sholat beserta bacaan & do'a", "Praktik menjaga kesucian", "Praktik buang air kecil dan besar", "Praktik mensucikan najis setelah buang air", "Praktik Sholat berjama'ah", "Praktik dzikir selesai sholat", "Praktik Puasa Romadhon", "Praktik sholat sunah rowatib", "Praktik menjaga pergaulan laki-laki dan perempuan", "Praktik Sholat Dhuha", "Praktik mandi junub", "Praktik berpakaian syar'i", "Praktik doa-doa yang dihafal"] },
+        { kat: "I. Akhlaq", items: ["Akhlaq Pribadi", "Akhlaq Keluarga", "Akhlaq Ulil Amri, Guru, dan Mubaligh-Mubalighot", "Akhlaq Masyarakat", "Akhlaq Lingkungan dan alam sekitar"] },
+        { kat: "J. Adab / Tatakrama", items: ["Ta'dhim dan berbuat baik kepada orang tua", "Menghormati yang tua dan menyayangi yang muda", "Menghormati guru dan mubaligh-mubalighot", "Bergaul dengan teman", "Tata krama ketika di masjid", "Tata krama di tempat pengajian dan sekolah", "Tata krama terhadap lingkungan dan alam sekitar", "Tata krama terhadap ulil amri", "Tata krama bertamu / diajak bertamu", "Tata krama berpakaian", "Tata krama tidur", "Tata krama ketika menguap", "Tata krama ketika bersin", "Tata krama terhadap kerabat", "Tata krama terhadap tetangga", "Tata krama bersepeda", "Tata krama ketika makan bersama", "Tata krama mencari ilmu"] },
+        { kat: "K. Mandiri", items: ["Kemandirian pribadi", "Kemandirian dalam keluarga", "Kemandirian dalam lingkungan Jama'ah dan sekolah"] }
+      ],
+      5: [
+        { kat: "A. Baca Huruf Al-Qur'an", items: ["Al-Qur'an juz 3 dan 4", "Al-Qur'an juz 5 dan 6", "Tajwid"] },
+        { kat: "B. Tulis Huruf Arab", items: ["Terampil menulis Arab", "Terampil menulis makna pegon"] },
+        { kat: "C. Hafalan Surat Al-Qur'an", items: ["Surat An-Nas – Asy-Syarh", "Surat Ad-Dhuha", "Surat Al-Lail", "Surat Asy-Syams", "Surat Al-Balad"] },
+        { kat: "D. Hafalan Do'a-Do'a Harian", items: ["Menerampilkan do'a sebelumnya", "Do'a minta dimudahkan segala urusan", "Do'a minta dipilihkan sesuatu yang baik", "Do'a minta 10 kebaikan", "Do'a ketika ada petir", "Do'a perlindungan dari bencana"] },
+        { kat: "E. Hafalan Dalil-Dalil", items: ["Kewajiban beribadah kepada Alloh", "Lima Bab", "Empat Tali Keimanan"] },
+        { kat: "F. Materi Makna Al-Qur'an", items: ["Surat Al-Balad – An-Nas"] },
+        { kat: "G. Materi Makna Al-Hadis", items: ["K. Sholah (Bab Thoharoh)", "K. Sholah (Bab Sholat)", "K. Sholah (Bab Dzikir sesudah sholat)"] },
+        { kat: "H. Faham Surga Neraka", items: ["Mengetahui perbuatan baik yang berpahala", "Mengetahui perbuatan jelek yang menimbulkan dosa", "Mengetahui 6 Alam kehidupan manusia", "Mengetahui tujuan ibadah", "Mengetahui tentang sakdermo karna Alloh"] },
+        { kat: "I. Faham Al-Qur'an Al-Hadis", items: ["Mengetahui kewajiban beribadah kepada Alloh", "Mengetahui dan hafal Rukun Iman", "Mengetahui dan hafal Rukun Islam", "Mengetahui Qur'an Hadist Jama'ah", "Mengetahui halal – harom", "Mengetahui taat dan maksiat", "Mengetahui suci dan najis (thoharoh)", "Mengetahui batas-batas mahrom", "Mengetahui kemurnian ibadah berdasar Qur'an Hadis", "Mengetahui ilmu manqul, musnad, muttashil", "Mengetahui hukum haid, mani, madzi, dan wadhi", "Mengetahui haromnya bid'ah, syirik, khurofat, takhayul", "Mengetahui haromnya adat jahiliyah", "Mengetahui macam dosa besar dan akibatnya"] },
+        { kat: "J. Faham Jama'ah", items: ["Mengetahui dan hafal 5 Bab", "Mengetahui dan hafal 4 Tali Keimanan", "Mengetahui dan hafal 3 Sukses Generus", "Mengetahui dan hafal 6 Thobiat Luhur", "Mengetahui pengertian dan wajibnya jama'ah", "Mengetahui struktur kepengurusan (ulil amri, 4S+KU)", "Mengetahui pengertian dan wajibnya budi luhur", "Mengetahui lima syarat kerukunan", "Mengetahui fathonah, bithonah, budi luhur", "Mengetahui empat maqodirulloh"] },
+        { kat: "K. Praktik Ibadah", items: ["Praktik Wudhu beserta do'a", "Praktik Sholat beserta bacaan & do'a", "Praktik menjaga kesucian", "Praktik buang air kecil dan besar", "Praktik mensucikan najis setelah buang air", "Praktik Sholat berjama'ah", "Praktik dzikir selesai sholat", "Praktik Puasa Romadhon", "Praktik sholat sunah rowatib", "Praktik menjaga pergaulan laki-laki dan perempuan", "Praktik Sholat Dhuha", "Praktik mandi junub", "Praktik berpakaian syar'i", "Praktik do'a dan Sholat malam/tahajjud", "Praktik menjaga diri dari lahan, kemaksiatan, keharoman", "Praktik doa-doa yang dihafal"] },
+        { kat: "L. Akhlaq", items: ["Akhlaq Pribadi", "Akhlaq Keluarga", "Akhlaq Ulil Amri, Guru, dan Mubaligh-Mubalighot", "Akhlaq Masyarakat", "Akhlaq Lingkungan dan alam sekitar"] },
+        { kat: "M. Adab / Tatakrama", items: ["Ta'dhim dan berbuat baik kepada orang tua", "Menghormati yang tua dan menyayangi yang muda", "Menghormati guru dan mubaligh-mubalighot", "Bergaul dengan teman", "Tata krama ketika di masjid", "Tata krama di tempat pengajian dan sekolah", "Tata krama terhadap lingkungan dan alam sekitar", "Tata krama terhadap ulil amri", "Tata krama bertamu / diajak bertamu", "Tata krama berpakaian", "Tata krama tidur", "Tata krama ketika menguap", "Tata krama ketika bersin", "Tata krama terhadap kerabat", "Tata krama terhadap tetangga", "Tata krama bersepeda", "Tata krama ketika makan bersama", "Tata krama mencari ilmu"] },
+        { kat: "N. Mandiri", items: ["Kemandirian pribadi", "Kemandirian dalam keluarga", "Kemandirian dalam lingkungan Jama'ah dan sekolah"] }
+      ],
+      6: [
+        { kat: "A. Baca Huruf Al-Qur'an", items: ["Al-Qur'an juz 7 dan 8", "Al-Qur'an juz 9, 10, dan 11", "Tajwid"] },
+        { kat: "B. Tulis Huruf Arab", items: ["Terampil menulis Arab", "Terampil menulis makna pegon"] },
+        { kat: "C. Hafalan Surat Al-Qur'an", items: ["Surat An-Nas – Al-Balad", "Surat Al-Fajr", "Surat Al-Ghosiyah", "Surat Al-A'la", "Surat At-Thoriq"] },
+        { kat: "D. Hafalan Do'a-Do'a Harian", items: ["Menerampilkan do'a sebelumnya", "Do'a perlindungan dari penganiayaan", "Do'a ketika takut pada orang kafir", "Do'a bertempat di tempat yang baru", "Do'a ketika mimpi baik dan jelek", "Do'a minta surga firdaus", "Do'a pengayoman", "Do'a maskumambang sapu jagat"] },
+        { kat: "E. Hafalan Dalil-Dalil", items: ["Menerampilkan dalil-dalil sebelumnya", "Tri Sukses Generus", "Enam Thobiat Luhur"] },
+        { kat: "F. Materi Makna Al-Qur'an", items: ["Surat An-Naba' – Al-Fajr"] },
+        { kat: "G. Materi Makna Al-Hadis", items: ["K. Adab (Bab kasih sayang, sabar, pemaaf, ramah tamah)", "K. Adab (Rendah hati, 6 thobiat luhur, birul walidain)"] },
+        { kat: "H. Faham Surga Neraka", items: ["Mengetahui perbuatan baik yang berpahala", "Mengetahui perbuatan jelek yang menimbulkan dosa", "Mengetahui 6 Alam kehidupan manusia", "Mengetahui tujuan ibadah", "Mengetahui tentang sakdermo karna Alloh"] },
+        { kat: "I. Faham Al-Qur'an Al-Hadis", items: ["Mengetahui kewajiban beribadah kepada Alloh", "Mengetahui dan hafal Rukun Iman", "Mengetahui dan hafal Rukun Islam", "Mengetahui Qur'an Hadist Jama'ah", "Mengetahui halal – harom", "Mengetahui taat dan maksiat", "Mengetahui suci dan najis (thoharoh)", "Mengetahui batas-batas mahrom", "Mengetahui kemurnian ibadah berdasar Qur'an Hadis", "Mengetahui ilmu manqul, musnad, muttashil", "Mengetahui hukum haid, mani, madzi, dan wadhi", "Mengetahui haromnya bid'ah, syirik, khurofat, takhayul", "Mengetahui haromnya adat jahiliyah", "Mengetahui macam dosa besar dan akibatnya"] },
+        { kat: "J. Faham Jama'ah", items: ["Mengetahui dan hafal 5 Bab", "Mengetahui dan hafal 4 Tali Keimanan", "Mengetahui dan hafal 3 Sukses Generus", "Mengetahui dan hafal 6 Thobiat Luhur", "Mengetahui pengertian dan wajibnya jama'ah", "Mengetahui struktur kepengurusan (ulil amri, 4S+KU)", "Mengetahui pengertian dan wajibnya budi luhur", "Mengetahui lima syarat kerukunan", "Mengetahui fathonah, bithonah, budi luhur", "Mengetahui empat maqodirulloh"] },
+        { kat: "K. Praktik Ibadah", items: ["Praktik Wudhu beserta do'a", "Praktik Sholat beserta bacaan & do'a", "Praktik menjaga kesucian", "Praktik buang air kecil dan besar", "Praktik mensucikan najis setelah buang air", "Praktik Sholat berjama'ah", "Praktik dzikir selesai sholat", "Praktik Puasa Romadhon", "Praktik sholat sunah rowatib", "Praktik menjaga pergaulan laki-laki dan perempuan", "Praktik Sholat Dhuha", "Praktik mandi junub", "Praktik berpakaian syar'i", "Praktik do'a dan Sholat malam/tahajjud", "Praktik menjaga diri dari lahan, kemaksiatan, keharoman", "Praktik doa-doa yang dihafal"] },
+        { kat: "L. Akhlaq", items: ["Akhlaq Pribadi", "Akhlaq Keluarga", "Akhlaq Ulil Amri, Guru, dan Mubaligh-Mubalighot", "Akhlaq Masyarakat", "Akhlaq Lingkungan dan alam sekitar"] },
+        { kat: "M. Adab / Tatakrama", items: ["Ta'dhim dan berbuat baik kepada orang tua", "Menghormati yang tua dan menyayangi yang muda", "Menghormati guru dan mubaligh-mubalighot", "Bergaul dengan teman", "Tata krama ketika di masjid", "Tata krama di tempat pengajian dan sekolah", "Tata krama terhadap lingkungan dan alam sekitar", "Tata krama terhadap ulil amri", "Tata krama bertamu / diajak bertamu", "Tata krama berpakaian", "Tata krama tidur", "Tata krama ketika menguap", "Tata krama ketika bersin", "Tata krama terhadap kerabat", "Tata krama terhadap tetangga", "Tata krama bersepeda", "Tata krama ketika makan bersama", "Tata krama mencari ilmu"] },
+        { kat: "N. Mandiri", items: ["Kemandirian pribadi", "Kemandirian dalam keluarga", "Kemandirian dalam lingkungan Jama'ah dan sekolah"] }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    let currentGrade = 4;
+    let currentCategory = 'pokok';
+    let searchQuery = '';
+    let mahramGender = 'laki';
+    let kamusFilter = '';
+    let asmaulFilter = '';
+
+    const STORAGE_KEY_PREFIX = 'ppg_garsel_caberawit_v1_grade_';
+
+    function getProgressData(grade) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + grade);
+        return raw ? JSON.parse(raw) : { studentName: '', items: {} };
+      } catch (e) {
+        return { studentName: '', items: {} };
+      }
+    }
+
+    function saveProgressData(grade, data) {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFIX + grade, JSON.stringify(data));
+      } catch (e) {
+        console.error('Gagal menyimpan progres:', e);
+      }
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      const data = getProgressData(currentGrade);
+      const sections = BUKU_PENGHUBUNG_LIST[currentGrade];
+      let total = 0;
+      let done = 0;
+      sections.forEach((sec, sIdx) => {
+        sec.items.forEach((_, iIdx) => {
+          total++;
+          const key = `${sIdx}_${iIdx}`;
+          if (data.items[key] && data.items[key].checked) {
+            done++;
+          }
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-class-label').textContent = `Progres Kelas ${currentGrade} SD`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-count').textContent = `${done} dari ${total} sub-materi selesai`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text, label = 'Teks') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`);
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // NAVIGATION & FILTERING
+    // =========================================================================
+    function getCategoriesForGrade(grade) {
+      const cats = [
+        { id: 'pokok', label: 'Materi Pokok', icon: 'layout-grid' },
+        { id: 'pegon', label: 'Alim: Baca-Tulis & Pegon', icon: 'languages' },
+        { id: 'surat', label: 'Alim: Hafalan Surat', icon: 'book-open' },
+        { id: 'doa', label: 'Alim: Doa & Asmaul Husna', icon: 'sparkles' }
+      ];
+      if (grade === 5 || grade === 6) {
+        cats.push({ id: 'dalil', label: 'Alim: Hafalan Dalil', icon: 'scroll-text' });
+      }
+      cats.push(
+        { id: 'faqih', label: 'Faqih: Kefahaman Agama', icon: 'lightbulb' },
+        { id: 'praktik', label: 'Faqih: Praktik Ibadah', icon: 'check-square' },
+        { id: 'akhlaq', label: 'Akhlaq, Adab & Mandiri', icon: 'heart-handshake' },
+        { id: 'penghubung', label: 'Buku Penghubung', icon: 'clipboard-check' }
+      );
+      return cats;
+    }
+
+    function renderCategoryNav() {
+      const nav = document.getElementById('category-nav');
+      const cats = getCategoriesForGrade(currentGrade);
+      if (!cats.some(c => c.id === currentCategory)) {
+        currentCategory = 'pokok';
+      }
+      nav.innerHTML = cats.map(c => {
+        const active = c.id === currentCategory;
+        return `
+          <button
+            onclick="switchCategory('${c.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-wood-800 text-amber-50 shadow-md shadow-wood-900/25'
+                : 'bg-white text-wood-800 hover:bg-wood-100 border border-wood-200'
+            }"
+          >
+            <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+            <span>${c.label}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectGrade(grade) {
+      currentGrade = grade;
+      [4, 5, 6].forEach(g => {
+        const btn = document.getElementById(`btn-grade-${g}`);
+        if (g === grade) {
+          btn.className = 'grade-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-sm bg-amber-50 text-wood-900 ring-4 ring-amber-300/50';
+        } else {
+          btn.className = 'grade-tab flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm sm:text-base transition-all bg-wood-900/55 hover:bg-wood-900/80 text-amber-100 border border-amber-300/30';
+        }
+      });
+      renderCategoryNav();
+      updateHeaderProgress();
+      renderContent();
+    }
+
+    function switchCategory(catId) {
+      currentCategory = catId;
+      renderCategoryNav();
+      renderContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderContent();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderContent();
+    }
+
+    // =========================================================================
+    // UI HELPER COMPONENTS (ACCORDION, ARABIC BOX, ETC.)
+    // =========================================================================
+    function accordionCard(id, title, subtitle, badgeText, innerHTML, openByDefault = false) {
+      return `
+        <div class="bg-white border border-wood-200 rounded-2xl shadow-2xs overflow-hidden transition-all searchable-card">
+          <button
+            type="button"
+            onclick="toggleAccordion('${id}')"
+            class="w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left hover:bg-wood-50/80 transition-colors"
+          >
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                ${badgeText ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-wood-800">${badgeText}</span>` : ''}
+                <h3 class="font-bold text-wood-950 text-base sm:text-lg leading-snug">${title}</h3>
+              </div>
+              ${subtitle ? `<p class="text-xs sm:text-sm text-wood-600">${subtitle}</p>` : ''}
+            </div>
+            <div class="w-8 h-8 rounded-xl bg-wood-50 border border-wood-200 flex items-center justify-center shrink-0 text-wood-700">
+              <i data-lucide="chevron-down" id="icon-${id}" class="w-5 h-5 transition-transform duration-200 ${openByDefault ? 'rotate-180' : ''}"></i>
+            </div>
+          </button>
+          <div id="body-${id}" class="${openByDefault ? '' : 'hidden'} px-4 pb-5 sm:px-5 sm:pb-6 pt-2 border-t border-wood-100">
+            ${innerHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAccordion(id) {
+      const body = document.getElementById(`body-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      if (!body) return;
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        if (icon) icon.classList.remove('rotate-180');
+      }
+    }
+
+    function expandAllAccordions(expand) {
+      document.querySelectorAll('[id^="body-acc_"]').forEach(el => {
+        const id = el.id.replace('body-', '');
+        const icon = document.getElementById(`icon-${id}`);
+        if (expand) {
+          el.classList.remove('hidden');
+          if (icon) icon.classList.add('rotate-180');
+        } else {
+          el.classList.add('hidden');
+          if (icon) icon.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // =========================================================================
+    // SECTION RENDERERS
+    // =========================================================================
+
+    function renderMateriPokok() {
+      const rows = MATERI_POKOK[currentGrade];
+      return `
+        <div class="space-y-4">
+          <div class="bg-gradient-to-r from-wood-800 to-amber-700 text-amber-50 rounded-2xl p-5 shadow-md">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Kurikulum PPG Garut Selatan</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5 text-white">Materi Pokok Pembelajaran — Kelas ${currentGrade} SD</h2>
+              </div>
+              <span class="bg-white/20 px-3 py-1.5 rounded-xl text-xs font-semibold text-white">Semester 1 &amp; Semester 2</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-wood-200 rounded-2xl shadow-2xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-wood-900 text-amber-50 text-xs sm:text-sm">
+                    <th class="py-3.5 px-4 font-bold w-1/4">Materi</th>
+                    <th class="py-3.5 px-4 font-bold w-[37.5%] border-l border-wood-800">Sub Materi (Semester 1)</th>
+                    <th class="py-3.5 px-4 font-bold w-[37.5%] border-l border-wood-800">Sub Materi (Semester 2)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-wood-100 text-xs sm:text-sm">
+                  ${rows.map((r, idx) => `
+                    <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-wood-50/60'} hover:bg-amber-50/70 transition-colors searchable-card">
+                      <td class="py-3.5 px-4 font-bold text-wood-900 align-top">${r.materi}</td>
+                      <td class="py-3.5 px-4 text-wood-950/90 align-top border-l border-wood-100 leading-relaxed">${r.sem1}</td>
+                      <td class="py-3.5 px-4 text-wood-950/90 align-top border-l border-wood-100 leading-relaxed">${r.sem2}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPegon() {
+      const targetBacaan = {
+        4: {
+          sem1: "Al-Qur'an Juz 30 & Mempraktikkan Tajwid",
+          sem2: "Al-Qur'an Juz 1 dan 2 & Mempraktikkan Tajwid",
+          tulis: "Latihan makna pegon dan kode-kodenya dengan menggunakan mushaf Al-Qur'an"
+        },
+        5: {
+          sem1: "Al-Qur'an Juz 3 dan 4 & Mempraktikkan Tajwid",
+          sem2: "Al-Qur'an Juz 5 dan 6 & Mempraktikkan Tajwid",
+          tulis: "1. Terampil menulis Arab • 2. Terampil menulis makna pegon"
+        },
+        6: {
+          sem1: "Al-Qur'an Juz 7 dan 8 & Mempraktikkan Tajwid",
+          sem2: "Al-Qur'an Juz 9, 10, dan 11 & Mempraktikkan Tajwid",
+          tulis: "1. Terampil menulis Arab • 2. Terampil menulis makna pegon"
+        }
+      }[currentGrade];
+
+      const filteredKamus = KAMUS_ARAB_INDO.filter(k =>
+        k.indo.toLowerCase().includes(kamusFilter.toLowerCase()) ||
+        k.arab.includes(kamusFilter)
+      );
+
+      return `
+        <div class="space-y-6">
+          <!-- Target Baca Tulis -->
+          <div class="bg-white border border-wood-200 rounded-2xl p-5 shadow-2xs searchable-card">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-wood-800 text-amber-50 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-wood-950">Target Baca-Tulis Al-Qur'an (Kelas ${currentGrade} SD)</h2>
+                <p class="text-xs text-wood-600">Standar kelancaran bacaan tajwid dan tulisan makna pegon</p>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
+                <span class="text-[11px] font-bold uppercase text-wood-700">Semester 1</span>
+                <p class="font-bold text-wood-950 text-sm mt-1">${targetBacaan.sem1}</p>
+              </div>
+              <div class="bg-wood-50 border border-wood-200 rounded-xl p-3.5">
+                <span class="text-[11px] font-bold uppercase text-wood-700">Semester 2</span>
+                <p class="font-bold text-wood-950 text-sm mt-1">${targetBacaan.sem2}</p>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+                <span class="text-[11px] font-bold uppercase text-amber-800">Tulis Huruf Arab</span>
+                <p class="font-bold text-wood-950 text-sm mt-1">${targetBacaan.tulis}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kode Makna Pegon -->
+          <div class="bg-white border border-wood-200 rounded-2xl p-5 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-wood-950">Tabel Kode Makna Pegon Lengkap</h3>
+                <p class="text-xs text-wood-600">Digunakan untuk memaknai mushaf Al-Qur'an dan Al-Hadits secara manqul</p>
+              </div>
+              <span class="px-3 py-1 bg-amber-100 text-wood-800 rounded-full text-xs font-bold">${KODE_PEGON.length} Kode</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+              ${KODE_PEGON.map(item => `
+                <div class="flex items-center justify-between bg-wood-50/80 hover:bg-amber-50 border border-wood-200 rounded-xl px-3 py-2.5 transition-colors searchable-card">
+                  <span class="text-xs sm:text-sm font-semibold text-wood-900">${item.makna}</span>
+                  <span class="font-arabic text-xl font-bold text-wood-800 bg-white px-2.5 py-0.5 rounded-lg border border-wood-200 shadow-2xs">${item.kode}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kamus Kosakata Arab-Indonesia -->
+          <div class="bg-white border border-wood-200 rounded-2xl p-5 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-wood-950">Kamus Kosakata Arab – Indonesia</h3>
+                <p class="text-xs text-wood-600">Latihan penulisan istilah keagamaan dalam huruf Arab</p>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <i data-lucide="filter" class="w-4 h-4 text-wood-600 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  value="${kamusFilter}"
+                  oninput="kamusFilter = this.value; renderContent();"
+                  placeholder="Filter kosakata..."
+                  class="w-full pl-9 pr-3 py-2 bg-wood-50 border
